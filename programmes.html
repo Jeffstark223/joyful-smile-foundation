@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Work — Joyful Smile Foundation</title>
+  <link rel="icon" type="image/png" href="logo2.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --teal:       #1a7f6e;
+      --teal-dark:  #145f53;
+      --teal-light: #e8f5f2;
+      --teal-mid:   #c4e8e1;
+      --white:      #ffffff;
+      --off:        #f9fafb;
+      --text:       #111827;
+      --muted:      #6b7280;
+      --border:     #e5e7eb;
+      --display: 'Playfair Display', Georgia, serif;
+      --body:    'DM Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--body); background: var(--white); color: var(--text); overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── NAVBAR ─── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6%;
+      background: rgba(13,17,23,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    #navbar.hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+    .nav-brand { display: flex; align-items: center; gap: 11px; }
+    .nav-logo { width: 46px; height: 46px; border-radius: 50%; object-fit: contain; background: #fff; padding: 2px; box-shadow: 0 2px 10px rgba(0,0,0,0.22); }
+    .nav-title { font-family: var(--display); font-size: 1rem; font-weight: 700; color: #fff; line-height: 1.2; }
+    .nav-title small { display: block; font-family: var(--body); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { font-size: 0.85rem; font-weight: 600; color: #fff; transition: opacity 0.2s; }
+    .nav-links a:hover { opacity: 0.7; }
+    .nav-links a.active { color: #a7e3d8; }
+    .nav-cta { background: var(--teal) !important; padding: 9px 22px; border-radius: 8px; font-weight: 700 !important; }
+    .nav-cta:hover { background: var(--teal-dark) !important; opacity: 1 !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 200; }
+    .hamburger span { width: 25px; height: 2px; background: #fff; border-radius: 2px; display: block; }
+
+    /* ─── PAGE HERO ─── */
+    .page-hero {
+      position: relative; padding: 160px 6% 80px;
+      background: linear-gradient(135deg, #0d1117 0%, #1a3830 60%, #1a7f6e 100%);
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: url('img3.jpg') center/cover no-repeat;
+      opacity: 0.12;
+    }
+    .page-hero-inner { position: relative; z-index: 2; max-width: 680px; }
+    .hero-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #a7e3d8; margin-bottom: 14px; display: block; }
+    .page-hero h1 { font-family: var(--display); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; color: #fff; line-height: 1.16; margin-bottom: 18px; }
+    .page-hero h1 em { font-style: italic; color: #a7e3d8; }
+    .page-hero p { font-size: 1.05rem; line-height: 1.8; color: rgba(255,255,255,0.78); max-width: 520px; }
+    .breadcrumb { margin-top: 28px; font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+    .breadcrumb a { color: rgba(255,255,255,0.55); transition: color 0.2s; }
+    .breadcrumb a:hover { color: #a7e3d8; }
+    .breadcrumb span { margin: 0 7px; }
+
+    /* ─── SHARED ─── */
+    section { padding: 88px 6%; }
+    .eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; display: block; }
+    .sh { font-family: var(--display); font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 700; color: var(--text); line-height: 1.22; margin-bottom: 16px; }
+    .sl { font-size: 1rem; line-height: 1.82; color: var(--muted); max-width: 600px; margin-bottom: 52px; }
+    .rule { width: 40px; height: 3px; background: var(--teal); border-radius: 2px; margin-bottom: 18px; }
+    .btn-fill { background: var(--teal); color: #fff; padding: 13px 28px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; letter-spacing: 0.03em; transition: background 0.2s, transform 0.15s; display: inline-block; }
+    .btn-fill:hover { background: var(--teal-dark); transform: translateY(-2px); }
+    .btn-outline-teal { border: 2px solid var(--teal); color: var(--teal); padding: 11px 28px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; transition: background 0.2s; display: inline-block; }
+    .btn-outline-teal:hover { background: var(--teal); color: #fff; }
+
+    /* ─── STATS STRIP ─── */
+    #stats-strip { background: var(--teal); padding: 72px 6%; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; text-align: center; }
+    .stat-box { padding: 28px 16px; border-radius: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); }
+    .stat-n { font-family: var(--display); font-size: 2.8rem; font-weight: 700; color: #fff; line-height: 1; margin-bottom: 10px; }
+    .stat-l { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+
+    /* ─── PROGRAMME DETAIL CARDS ─── */
+    #programmes { background: var(--off); }
+    .prog-detail {
+      display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px;
+      align-items: center; margin-bottom: 80px; padding-bottom: 80px;
+      border-bottom: 1px solid var(--border);
+    }
+    .prog-detail:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .prog-detail.reverse { direction: rtl; }
+    .prog-detail.reverse > * { direction: ltr; }
+    .prog-img { border-radius: 12px; overflow: hidden; height: 380px; background: var(--teal-light); }
+    .prog-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .prog-img:hover img { transform: scale(1.03); }
+    .prog-img-placeholder {
+      width: 100%; height: 100%; display: flex; align-items: center;
+      justify-content: center; font-size: 5rem; color: var(--teal-mid);
+    }
+    .prog-content { }
+    .prog-icon-lg {
+      width: 64px; height: 64px; border-radius: 14px;
+      background: var(--teal-light); display: flex; align-items: center;
+      justify-content: center; margin-bottom: 22px;
+    }
+    .prog-icon-lg svg { width: 32px; height: 32px; stroke: var(--teal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .prog-content h3 { font-family: var(--display); font-size: 1.7rem; font-weight: 700; color: var(--text); margin-bottom: 14px; }
+    .prog-content > p { font-size: 0.96rem; line-height: 1.84; color: var(--muted); margin-bottom: 16px; }
+    .prog-goals { margin-top: 22px; }
+    .prog-goals h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
+    .goal-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .goal-check { width: 20px; height: 20px; border-radius: 50%; background: var(--teal); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .goal-item p { font-size: 0.88rem; line-height: 1.6; color: var(--muted); }
+
+    /* ─── APPROACH ─── */
+    #approach { background: var(--white); }
+    .approach-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 52px; }
+    .approach-card {
+      padding: 32px 26px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--off); transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .approach-card:hover { transform: translateY(-5px); box-shadow: 0 14px 36px rgba(26,127,110,0.1); border-color: var(--teal-mid); }
+    .approach-card h4 { font-family: var(--display); font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+    .approach-card p { font-size: 0.86rem; line-height: 1.72; color: var(--muted); }
+    .a-num { font-family: var(--display); font-size: 2rem; font-weight: 700; color: var(--teal-mid); margin-bottom: 12px; }
+
+    /* ─── CTA BAND ─── */
+    #cta { background: var(--teal-light); border-top: 1px solid var(--teal-mid); border-bottom: 1px solid var(--teal-mid); text-align: center; padding: 88px 6%; }
+    #cta .sh { color: var(--text); }
+    #cta p { font-size: 1rem; line-height: 1.8; color: var(--muted); max-width: 520px; margin: 0 auto 36px; }
+    .cta-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    /* ─── FOOTER ─── */
+    footer { background: #0d1117; color: rgba(255,255,255,0.55); padding: 64px 6% 28px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+    .f-brand { display: flex; align-items: center; gap: 11px; margin-bottom: 16px; }
+    .f-logo { width: 42px; height: 42px; border-radius: 50%; object-fit: contain; background: #fff; padding: 2px; }
+    .f-name { font-family: var(--display); font-size: 1rem; font-weight: 700; color: #fff; line-height: 1.2; }
+    .f-name small { display: block; font-family: var(--body); font-size: 0.58rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+    .f-blurb { font-size: 0.83rem; line-height: 1.74; max-width: 270px; }
+    .f-col h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #a7e3d8; margin-bottom: 16px; }
+    .f-col ul { list-style: none; }
+    .f-col li { margin-bottom: 9px; }
+    .f-col a { font-size: 0.82rem; color: rgba(255,255,255,0.48); transition: color 0.2s; }
+    .f-col a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 22px; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: rgba(255,255,255,0.28); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .approach-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: fixed; inset: 0; background: rgba(10,20,18,0.97); align-items: center; justify-content: center; gap: 36px; z-index: 150; }
+      .nav-links.open a { font-size: 1.3rem; }
+      .hamburger { display: flex; }
+      .prog-detail { grid-template-columns: 1fr; gap: 36px; }
+      .prog-detail.reverse { direction: ltr; }
+      .prog-img { height: 260px; }
+      .approach-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header id="navbar">
+  <div class="nav-brand">
+    <a href="index.html" class="nav-brand" aria-label="Go to home page">
+    <img class="nav-logo" src="logo2.png" alt="Joyful Smile Foundation"/>
+    <div class="nav-title">Joyful Smile Foundation<small>Ghana</small></div>
+  </div>
+  <nav class="nav-links" id="nav-links">
+    <a href="about.html">About</a>
+    <a href="programmes.html" class="active">Our Work</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="volunteer.html">Get Involved</a>
+    <a href="contact.html">Contact</a>
+    <a href="donate.html" class="nav-cta">Donate</a>
+  </nav>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-eyebrow">Our Focus Areas</span>
+    <h1>What We Do &amp; <em>Why It Matters</em></h1>
+    <p>
+      <!-- UPDATE: Customise this to better describe your programmes at launch -->
+      Our programmes address the real, immediate needs of communities — from putting children back in school to delivering healthcare where it is needed most.
+    </p>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span>›</span> Our Work
+    </div>
+  </div>
+</div>
+
+<!-- IMPACT STATS STRIP -->
+<section id="stats-strip">
+  <div class="stats-grid">
+    <!-- UPDATE: Replace these numbers with your real impact data as it grows -->
+    <div class="stat-box">
+      <div class="stat-n" data-target="100" data-suffix="+">0</div>
+      <div class="stat-l">Lives Touched</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-n" data-target="3" data-suffix="">0</div>
+      <div class="stat-l">Active Programmes</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-n" data-target="50" data-suffix="+">0</div>
+      <div class="stat-l">Volunteers Engaged</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-n" data-target="10" data-suffix="+">0</div>
+      <div class="stat-l">Communities Reached</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMME DETAILS -->
+<section id="programmes">
+
+  <!-- PROGRAMME 1: EDUCATION -->
+  <div class="prog-detail">
+    <div class="prog-img">
+      <!-- UPDATE: Replace with a real education programme photo -->
+      <img src="img1.jpg" alt="Education Support Programme"/>
+    </div>
+    <div class="prog-content">
+      <div class="prog-icon-lg">
+        <svg viewBox="0 0 24 24"><path d="M22 10l-10-6L2 10l10 6 10-6z"/><path d="M6 12v5c0 2.21 2.686 4 6 4s6-1.79 6-4v-5"/><line x1="22" y1="10" x2="22" y2="16"/></svg>
+      </div>
+      <span class="eyebrow">Programme 01</span>
+      <h3>Education Support</h3>
+      <!-- UPDATE: Replace with detailed description of your education programme -->
+      <p>
+        Every child deserves the chance to learn. Our Education Support programme works to remove the barriers that keep children out of school — from the cost of materials to the absence of mentorship and guidance.
+      </p>
+      <p>
+        We partner with local schools, community leaders, and individual sponsors to identify children in need and provide targeted, sustained support.
+      </p>
+      <div class="prog-goals">
+        <h4>Programme Goals</h4>
+        <!-- UPDATE: Update goals to reflect your actual programme objectives -->
+        <div class="goal-item">
+          <div class="goal-check">✓</div>
+          <p>Provide school bags, textbooks, uniforms, and stationery to children from low-income families</p>
+        </div>
+        <div class="goal-item">
+          <div class="goal-check">✓</div>
+          <p>Offer scholarship and bursary support to bright students who cannot afford school fees</p>
+        </div>
+        <div class="goal-item">
+          <div class="goal-check">✓</div>
+          <p>Facilitate mentorship and tutoring sessions to improve academic outcomes</p>
+        </div>
+        <div class="goal-item">
+          <div class="goal-check">✓</div>
+          <p>Engage parents and guardians to strengthen home learning environments</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRAMME 2: HEALTH -->
+  <div class="prog-detail reverse">
+    <div class="prog-img">
+      <!-- UPDATE: Replace with a real health programme photo -->
+      <img src="img2.jpg" alt="Health and Wellness Programme"/>
+    </div>
+    <div class="prog-content">
+      <div class="prog-icon-lg">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      </div>
+      <span class="eyebrow">Programme 02</span>
+      <h3>Health &amp; Wellness</h3>
+      <!-- UPDATE: Replace with a detailed description of your health programme -->
+      <p>
+        Access to basic healthcare should not be a privilege. Our Health &amp; Wellness programme brings essential health services closer to communities that are underserved by Ghana's existing health infrastructure.
+      </p>
+      <p>
+        From free screening exercises to health education campaigns, we work with qualified health professionals and community health workers to deliver real, measurable results.
+      </p>
+      <div class="prog-goals">
+        <h4>Programme Goals</h4>
+        <!-- UPDATE: Update these goals to match your health programme objectives -->
+        <div class="goal-item">
+          <div class="goal-check">✓</div>
+          <p>Organise free community health screening and diagnostic exercises</p>
+        </div>
+        <div class="goal-item">
+          <div class="goal-check">✓</div>
+          <p>Distribute essential medicines, vitamins, and hygiene supplies to families in need</p>
+        </div>
+        <div class="goal-item">
+          <div class="goal-check">✓</div>
+          <p>Conduct maternal and child health awareness campaigns across communities</p>
+        </div>
+        <div class="goal-item">
+          <div class="goal-check">✓</div>
+          <p>Facilitate referrals to hospitals and specialist services for complex cases</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRAMME 3: COMMUNITY EMPOWERMENT -->
+  <div class="prog-detail">
+    <div class="prog-img">
+      <!-- UPDATE: Replace with a real community empowerment photo -->
+      <img src="img3.jpg" alt="Community Empowerment Programme"/>
+    </div>
+    <div class="prog-content">
+      <div class="prog-icon-lg">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg>
+      </div>
+      <span class="eyebrow">Programme 03</span>
+      <h3>Community Empowerment</h3>
+      <!-- UPDATE: Replace with a detailed description of your empowerment programme -->
+      <p>
+        True development empowers communities to drive their own progress. Our Community Empowerment programme equips individuals with the skills, tools, and confidence to build better livelihoods for themselves and their families.
+      </p>
+      <p>
+        We focus especially on youth and women — providing vocational training, business development support, and micro-grant opportunities to those with the drive but not the resources.
+      </p>
+      <div class="prog-goals">
+        <h4>Programme Goals</h4>
+        <!-- UPDATE: Update these goals to reflect your actual programme -->
+        <div class="goal-item">
+          <div class="goal-check">✓</div>
+          <p>Deliver vocational skills training in tailoring, agriculture, technology, and trades</p>
+        </div>
+        <div class="goal-item">
+          <div class="goal-check">✓</div>
+          <p>Offer business development workshops and financial literacy sessions</p>
+        </div>
+        <div class="goal-item">
+          <div class="goal-check">✓</div>
+          <p>Provide micro-grants and starter kits to individuals launching small businesses</p>
+        </div>
+        <div class="goal-item">
+          <div class="goal-check">✓</div>
+          <p>Connect participants with mentors, networks, and market opportunities</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- OUR APPROACH -->
+<section id="approach">
+  <span class="eyebrow">How We Work</span>
+  <div class="rule"></div>
+  <h2 class="sh">Our Approach</h2>
+  <p class="sl">Every programme is built on the same core principles — community-led, evidence-informed, and focused on long-term impact rather than short-term optics.</p>
+
+  <div class="approach-grid">
+    <div class="approach-card">
+      <div class="a-num">01</div>
+      <h4>Community-Led Design</h4>
+      <!-- UPDATE: Update to reflect how you actually design programmes -->
+      <p>We begin by listening. Every programme starts with community consultations to understand real needs, existing assets, and potential barriers — so we build solutions that actually fit.</p>
+    </div>
+    <div class="approach-card">
+      <div class="a-num">02</div>
+      <h4>Partnerships &amp; Collaboration</h4>
+      <p>We work alongside local health workers, teachers, traditional leaders, and civil society organisations. Collaboration multiplies our reach and ensures programmes are locally sustained.</p>
+    </div>
+    <div class="approach-card">
+      <div class="a-num">03</div>
+      <h4>Accountability &amp; Reporting</h4>
+      <p>We track outcomes rigorously and report transparently to donors, partners, and communities. When something isn't working, we adapt quickly and honestly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <span class="eyebrow">Support Our Work</span>
+  <h2 class="sh">Help Us Do More</h2>
+  <!-- UPDATE: Update with your actual donation appeal message -->
+  <p>Whether you donate, volunteer, or partner with us — your involvement directly powers our programmes and expands our reach to more communities across Ghana.</p>
+  <div class="cta-btns">
+    <a href="donate.html" class="btn-fill">Make a Donation</a>
+    <a href="volunteer.html" class="btn-outline-teal">Become a Volunteer</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-brand">
+        <img class="f-logo" src="logo2.png" alt="Joyful Smile Foundation"/>
+        <div class="f-name">Joyful Smile Foundation<small>Ghana</small></div>
+      </div>
+      <p class="f-blurb">Bringing smiles and restoring hope to communities across Ghana through compassion, service, and love.</p>
+    </div>
+    <div class="f-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="programmes.html">Our Work</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Programmes</h4>
+      <ul>
+        <li><a href="programmes.html">Education Support</a></li>
+        <li><a href="programmes.html">Health &amp; Wellness</a></li>
+        <li><a href="programmes.html">Community Empowerment</a></li>
+        <li><a href="volunteer.html">Volunteering</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+233555153003">+233 55 515 3003</a></li>
+        <li><a href="mailto:info@joyfulsmilefoundation.org">info@joyfulsmile<br>foundation.org</a></li>
+        <li>Ghana</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="yr"></span> Joyful Smile Foundation. All rights reserved.</span>
+    <span><!-- UPDATE: Registered Non-Profit · Ghana · Reg. No. XXXX --></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  let lastY = 0;
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav.classList.toggle('hidden', y > lastY && y > 90);
+    lastY = y;
+  }, { passive: true });
+  function toggleMenu() {
+    document.getElementById('nav-links').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a =>
+    a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'))
+  );
+
+  /* Count-up animation */
+  (function () {
+    const counters = document.querySelectorAll('.stat-n[data-target]');
+    let animated = false;
+    function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
+    function animateCounters() {
+      if (animated) return; animated = true;
+      const duration = 1800, start = performance.now();
+      counters.forEach(el => {
+        const target = +el.dataset.target, suffix = el.dataset.suffix || '';
+        function tick(now) {
+          const p = Math.min((now - start) / duration, 1);
+          el.textContent = Math.floor(easeOutQuart(p) * target) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = target + suffix;
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+    const strip = document.getElementById('stats-strip');
+    new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) { animateCounters(); }
+    }, { threshold: 0.3 }).observe(strip);
+  })();
+</script>
+</body>
+</html>

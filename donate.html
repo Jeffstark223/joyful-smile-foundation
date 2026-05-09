@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Donate — Joyful Smile Foundation</title>
+  <link rel="icon" type="image/png" href="logo2.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --teal:       #1a7f6e;
+      --teal-dark:  #145f53;
+      --teal-light: #e8f5f2;
+      --teal-mid:   #c4e8e1;
+      --white:      #ffffff;
+      --off:        #f9fafb;
+      --text:       #111827;
+      --muted:      #6b7280;
+      --border:     #e5e7eb;
+      --display: 'Playfair Display', Georgia, serif;
+      --body:    'DM Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--body); background: var(--white); color: var(--text); overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── NAVBAR ─── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6%;
+      background: rgba(13,17,23,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    #navbar.hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+    .nav-brand { display: flex; align-items: center; gap: 11px; }
+    .nav-logo { width: 46px; height: 46px; border-radius: 50%; object-fit: contain; background: #fff; padding: 2px; box-shadow: 0 2px 10px rgba(0,0,0,0.22); }
+    .nav-title { font-family: var(--display); font-size: 1rem; font-weight: 700; color: #fff; line-height: 1.2; }
+    .nav-title small { display: block; font-family: var(--body); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { font-size: 0.85rem; font-weight: 600; color: #fff; transition: opacity 0.2s; }
+    .nav-links a:hover { opacity: 0.7; }
+    .nav-links a.active { color: #a7e3d8; }
+    .nav-cta { background: var(--teal) !important; padding: 9px 22px; border-radius: 8px; font-weight: 700 !important; }
+    .nav-cta:hover { background: var(--teal-dark) !important; opacity: 1 !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 200; }
+    .hamburger span { width: 25px; height: 2px; background: #fff; border-radius: 2px; display: block; }
+
+    /* ─── PAGE HERO ─── */
+    .page-hero {
+      position: relative; padding: 160px 6% 80px;
+      background: linear-gradient(135deg, #0d1117 0%, #1a3830 60%, #1a7f6e 100%);
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: url('img1.jpg') center/cover no-repeat;
+      opacity: 0.12;
+    }
+    .page-hero-inner { position: relative; z-index: 2; max-width: 680px; }
+    .hero-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #a7e3d8; margin-bottom: 14px; display: block; }
+    .page-hero h1 { font-family: var(--display); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; color: #fff; line-height: 1.16; margin-bottom: 18px; }
+    .page-hero h1 em { font-style: italic; color: #a7e3d8; }
+    .page-hero p { font-size: 1.05rem; line-height: 1.8; color: rgba(255,255,255,0.78); max-width: 520px; }
+    .breadcrumb { margin-top: 28px; font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+    .breadcrumb a { color: rgba(255,255,255,0.55); transition: color 0.2s; }
+    .breadcrumb a:hover { color: #a7e3d8; }
+    .breadcrumb span { margin: 0 7px; }
+
+    /* ─── SHARED ─── */
+    section { padding: 88px 6%; }
+    .eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; display: block; }
+    .sh { font-family: var(--display); font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 700; color: var(--text); line-height: 1.22; margin-bottom: 16px; }
+    .sl { font-size: 1rem; line-height: 1.82; color: var(--muted); max-width: 600px; margin-bottom: 52px; }
+    .rule { width: 40px; height: 3px; background: var(--teal); border-radius: 2px; margin-bottom: 18px; }
+
+    /* ─── DONATE SECTION ─── */
+    #donate { background: var(--off); }
+    .donate-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; align-items: start; }
+
+    /* left column */
+    .donate-left p { font-size: 0.96rem; line-height: 1.84; color: var(--muted); margin-bottom: 18px; }
+    .gateway-notice {
+      background: #fffbea; border: 1px solid #f6e05e; border-radius: 10px;
+      padding: 14px 18px; font-size: 0.84rem; color: #744210; margin-top: 8px; margin-bottom: 28px;
+    }
+    .gateway-notice strong { font-weight: 700; }
+    .ways h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; }
+    .way { display: flex; gap: 14px; align-items: flex-start; padding: 16px; background: var(--white); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; }
+    .way-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--teal-light); color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; flex-shrink: 0; border: 1px solid var(--teal-mid); }
+    .way h5 { font-size: 0.88rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .way p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+    .way p strong { color: var(--text); }
+
+    /* donation form */
+    .donate-form { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 36px; box-shadow: 0 4px 24px rgba(0,0,0,0.05); }
+    .donate-form h3 { font-family: var(--display); font-size: 1.4rem; color: var(--text); margin-bottom: 5px; }
+    .donate-form .sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 24px; }
+    .amounts { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 20px; }
+    .amt { border: 1.5px solid var(--border); background: var(--off); padding: 11px 6px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer; color: var(--text); transition: 0.18s; font-family: var(--body); }
+    .amt:hover, .amt.on { border-color: var(--teal); background: var(--teal); color: #fff; }
+    .fg { margin-bottom: 16px; }
+    .fg label { display: block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .fg input, .fg select, .fg textarea { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 8px; background: var(--off); font-family: var(--body); font-size: 0.9rem; color: var(--text); outline: none; transition: border-color 0.2s; }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--teal); background: var(--white); }
+    .fg textarea { resize: vertical; min-height: 90px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .donate-btn { width: 100%; background: var(--teal); color: #fff; border: none; padding: 15px; border-radius: 8px; font-family: var(--body); font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-top: 6px; transition: background 0.2s, transform 0.15s; letter-spacing: 0.03em; }
+    .donate-btn:hover { background: var(--teal-dark); transform: translateY(-2px); }
+    .secure { text-align: center; font-size: 0.74rem; color: var(--muted); margin-top: 12px; }
+
+    /* ─── TRUST SIGNALS ─── */
+    #trust { background: var(--white); padding: 60px 6%; }
+    .trust-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .trust-card { padding: 28px 22px; border-radius: 10px; background: var(--teal-light); border: 1px solid var(--teal-mid); text-align: center; }
+    .trust-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .trust-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .trust-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ─── FAQ ─── */
+    #faq { background: var(--off); }
+    .faq-list { max-width: 720px; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q { width: 100%; text-align: left; background: none; border: none; padding: 20px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: var(--body); font-size: 0.95rem; font-weight: 600; color: var(--text); }
+    .faq-q span { font-size: 1.1rem; color: var(--teal); transition: transform 0.3s; }
+    .faq-q.open span { transform: rotate(45deg); }
+    .faq-a { font-size: 0.88rem; line-height: 1.76; color: var(--muted); max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.2s; }
+    .faq-a.open { max-height: 300px; padding-bottom: 18px; }
+
+    /* ─── FOOTER ─── */
+    footer { background: #0d1117; color: rgba(255,255,255,0.55); padding: 64px 6% 28px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+    .f-brand { display: flex; align-items: center; gap: 11px; margin-bottom: 16px; }
+    .f-logo { width: 42px; height: 42px; border-radius: 50%; object-fit: contain; background: #fff; padding: 2px; }
+    .f-name { font-family: var(--display); font-size: 1rem; font-weight: 700; color: #fff; line-height: 1.2; }
+    .f-name small { display: block; font-family: var(--body); font-size: 0.58rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+    .f-blurb { font-size: 0.83rem; line-height: 1.74; max-width: 270px; }
+    .f-col h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #a7e3d8; margin-bottom: 16px; }
+    .f-col ul { list-style: none; }
+    .f-col li { margin-bottom: 9px; }
+    .f-col a { font-size: 0.82rem; color: rgba(255,255,255,0.48); transition: color 0.2s; }
+    .f-col a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 22px; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: rgba(255,255,255,0.28); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .trust-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: fixed; inset: 0; background: rgba(10,20,18,0.97); align-items: center; justify-content: center; gap: 36px; z-index: 150; }
+      .nav-links.open a { font-size: 1.3rem; }
+      .hamburger { display: flex; }
+      .donate-grid { grid-template-columns: 1fr; gap: 40px; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .row2, .amounts { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header id="navbar">
+  <div class="nav-brand">
+    <a href="index.html" class="nav-brand" aria-label="Go to home page">
+    <img class="nav-logo" src="logo2.png" alt="Joyful Smile Foundation"/>
+    <div class="nav-title">Joyful Smile Foundation<small>Ghana</small></div>
+  </div>
+  <nav class="nav-links" id="nav-links">
+    <a href="about.html">About</a>
+    <a href="programmes.html">Our Work</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="volunteer.html">Get Involved</a>
+    <a href="contact.html">Contact</a>
+    <a href="donate.html" class="nav-cta active">Donate</a>
+  </nav>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-eyebrow">Give Today</span>
+    <h1>Make a Difference — <em>Donate</em></h1>
+    <p>
+      <!-- UPDATE: Personalise this with a specific impact statement once you have real programme data -->
+      Your support helps us reach more families, keep children in school, and bring essential services to those who need it most. Every contribution — big or small — changes lives.
+    </p>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span>›</span> Donate
+    </div>
+  </div>
+</div>
+
+<!-- DONATION SECTION -->
+<section id="donate">
+  <div class="donate-grid">
+
+    <!-- LEFT COLUMN -->
+    <div class="donate-left">
+      <span class="eyebrow">Give</span>
+      <div class="rule"></div>
+      <h2 class="sh">Support Our Work</h2>
+      <!-- UPDATE: Personalise this appeal once you have specific programme data -->
+      <p>
+        Your donation directly funds our Education Support, Health &amp; Wellness, and Community Empowerment programmes across Ghana. Every cedi contributed is put to work in the communities that need it most.
+      </p>
+      <p>
+        Joyful Smile Foundation is a registered non-profit organisation in Ghana. All donations go directly to our community programmes and operational activities.
+      </p>
+
+      <!-- PAYMENT GATEWAY NOTICE -->
+      <!-- UPDATE: Remove this notice once Paystack or Flutterwave is integrated -->
+      <div class="gateway-notice">
+        <strong>🔧 Online Payment Coming Soon:</strong> We are currently setting up our secure online payment gateway (Paystack / Flutterwave). In the meantime, please use Mobile Money or Bank Transfer below to send your donation. Contact us at <a href="tel:+233555153003" style="color: var(--teal);">+233 55 515 3003</a> to confirm your gift.
+      </div>
+
+      <div class="ways">
+        <h4>Ways to Give</h4>
+
+        <!-- MOBILE MONEY -->
+        <div class="way">
+          <div class="way-icon">MM</div>
+          <div>
+            <h5>Mobile Money (MoMo)</h5>
+            <p>
+              Number: <strong>055 515 3003</strong><br>
+              Networks: <strong>MTN / Vodafone / AirtelTigo</strong><br>
+              Account Name: <strong>Joyful Smile Foundation</strong><br>
+              <!-- UPDATE: Add your registered MoMo account name exactly as it appears -->
+              After sending, please screenshot your confirmation and send to us via WhatsApp or email.
+            </p>
+          </div>
+        </div>
+
+        <!-- BANK TRANSFER -->
+        <div class="way">
+          <div class="way-icon">BK</div>
+          <div>
+            <h5>Bank Transfer</h5>
+            <p>
+              Bank: <strong>Ecobank Ghana</strong><br>
+              Account Name: <strong>Joyful Smile Foundation</strong><br>
+              <!-- UPDATE: Replace with your real Ecobank account number -->
+              Account No.: <strong><!-- YOUR ECOBANK ACCOUNT NUMBER --></strong><br>
+              <!-- UPDATE: Replace with your actual branch -->
+              Branch: <strong><!-- Branch Name -->, Ghana</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- IN-KIND -->
+        <div class="way">
+          <div class="way-icon">IK</div>
+          <div>
+            <h5>In-Kind Donations</h5>
+            <p>
+              We gratefully accept physical donations including:
+              school supplies (books, pens, bags, uniforms),
+              non-perishable food items, clothing, medical equipment,
+              and office supplies. Please contact us to arrange a handover.
+              <!-- UPDATE: Add any additional items you accept -->
+            </p>
+          </div>
+        </div>
+
+        <!-- CHEQUE (optional) -->
+        <div class="way">
+          <div class="way-icon">CQ</div>
+          <div>
+            <h5>Cheque</h5>
+            <p>
+              <!-- UPDATE: Add your physical address or cheque submission details -->
+              Cheques should be made payable to <strong>Joyful Smile Foundation</strong>. Contact us for our mailing address or to arrange delivery.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DONATION FORM (right column) -->
+    <div class="donate-form">
+      <h3>Give Today</h3>
+      <p class="sub">Choose an amount or enter your own. We'll follow up to confirm receipt.</p>
+
+      <div class="amounts">
+        <!-- UPDATE: Adjust preset amounts to suit your donor base -->
+        <button class="amt" onclick="pickAmt(this,'20')">GHS 20</button>
+        <button class="amt" onclick="pickAmt(this,'50')">GHS 50</button>
+        <button class="amt" onclick="pickAmt(this,'100')">GHS 100</button>
+        <button class="amt" onclick="pickAmt(this,'200')">GHS 200</button>
+        <button class="amt" onclick="pickAmt(this,'500')">GHS 500</button>
+        <button class="amt" onclick="pickAmt(this,'')">Other</button>
+      </div>
+
+      <div class="fg">
+        <label for="d-amount">Amount (GHS)</label>
+        <input type="number" id="d-amount" placeholder="Enter amount" min="1"/>
+      </div>
+      <div class="row2">
+        <div class="fg">
+          <label for="d-name">Full Name</label>
+          <input type="text" id="d-name" placeholder="Your full name"/>
+        </div>
+        <div class="fg">
+          <label for="d-phone">Phone Number</label>
+          <input type="tel" id="d-phone" placeholder="024XXX-XXXX"/>
+        </div>
+      </div>
+      <div class="fg">
+        <label for="d-email">Email (optional)</label>
+        <input type="email" id="d-email" placeholder="your@email.com"/>
+      </div>
+      <div class="fg">
+        <label for="d-method">Payment Method</label>
+        <select id="d-method">
+          <option value="">-- Select a method --</option>
+          <option value="momo">Mobile Money (MTN / Vodafone / AirtelTigo)</option>
+          <option value="bank">Bank Transfer (Ecobank)</option>
+          <option value="inkind">In-Kind Donation</option>
+          <option value="cheque">Cheque</option>
+          <option value="cash">Cash / In-Person</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label for="d-msg">Message (optional)</label>
+        <textarea id="d-msg" placeholder="Leave a note — e.g. a specific programme you'd like to support..."></textarea>
+      </div>
+
+      <!--
+        DONATE BUTTON
+        ─────────────────────────────────────────
+        TODO: Replace handleDonation() with your
+        payment gateway integration.
+
+        Recommended for Ghana:
+        • Paystack  — paystack.com
+        • Flutterwave — flutterwave.com
+
+        Both have simple JS SDKs. Initialise
+        their popup here using the collected
+        amount, name, email, and phone fields.
+        ─────────────────────────────────────────
+      -->
+      <button class="donate-btn" onclick="handleDonation()">Submit Donation Intent</button>
+      <p class="secure">🔒 Your information is kept private and secure.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- TRUST SIGNALS -->
+<section id="trust">
+  <div class="trust-grid">
+    <div class="trust-card">
+      <div class="trust-icon">🤝</div>
+      <h4>100% Goes to Programmes</h4>
+      <!-- UPDATE: Update this to reflect your actual fund allocation policy -->
+      <p>All donations are directed to our community programmes. We are transparent about how every cedi is used.</p>
+    </div>
+    <div class="trust-card">
+      <div class="trust-icon">📋</div>
+      <h4>Registered Non-Profit</h4>
+      <!-- UPDATE: Add your actual registration number once confirmed -->
+      <p>Joyful Smile Foundation is a formally registered non-profit organisation in Ghana.</p>
+    </div>
+    <div class="trust-card">
+      <div class="trust-icon">📩</div>
+      <h4>Donation Acknowledgement</h4>
+      <p>Every donor receives a personal acknowledgement from our team. We value and celebrate every contribution.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DONATION FAQ -->
+<section id="faq">
+  <span class="eyebrow">Frequently Asked</span>
+  <div class="rule"></div>
+  <h2 class="sh">Donation FAQs</h2>
+  <p class="sl">Answers to common questions about giving to Joyful Smile Foundation.</p>
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <button class="faq-q">Is my donation tax-deductible? <span>+</span></button>
+      <div class="faq-a">
+        <!-- UPDATE: Update once you have confirmed your tax status with the appropriate authority -->
+        We are working to confirm our tax-exempt status with the relevant Ghanaian authorities. Please contact us for the most up-to-date information on tax deductibility.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Can I donate in foreign currency? <span>+</span></button>
+      <div class="faq-a">
+        <!-- UPDATE: Add details of any foreign currency or international transfer options -->
+        Currently we accept donations in Ghanaian Cedis (GHS) via Mobile Money and bank transfer. If you are donating from abroad, please contact us directly and we will assist with the process.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Can I direct my donation to a specific programme? <span>+</span></button>
+      <div class="faq-a">
+        Yes! When filling the donation form, simply mention in the Message field which programme you'd like to support — Education, Health &amp; Wellness, or Community Empowerment — and we will ensure your gift is directed accordingly.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">How will I know my donation was received? <span>+</span></button>
+      <div class="faq-a">
+        After submitting the form, our team will follow up personally via phone or email to acknowledge your donation. We encourage you to also send a screenshot of your payment confirmation to help us match records quickly.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Can my organisation make a donation or partnership gift? <span>+</span></button>
+      <div class="faq-a">
+        Absolutely. We welcome corporate donations, CSR partnerships, and institutional grants. Please reach out to us at <a href="mailto:info@joyfulsmilefoundation.org" style="color: var(--teal);">info@joyfulsmilefoundation.org</a> to discuss partnership arrangements.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-brand">
+        <img class="f-logo" src="logo2.png" alt="Joyful Smile Foundation"/>
+        <div class="f-name">Joyful Smile Foundation<small>Ghana</small></div>
+      </div>
+      <p class="f-blurb">Bringing smiles and restoring hope to communities across Ghana through compassion, service, and love.</p>
+    </div>
+    <div class="f-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="programmes.html">Our Work</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Programmes</h4>
+      <ul>
+        <li><a href="programmes.html">Education Support</a></li>
+        <li><a href="programmes.html">Health &amp; Wellness</a></li>
+        <li><a href="programmes.html">Community Empowerment</a></li>
+        <li><a href="volunteer.html">Volunteering</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+233555153003">+233 55 515 3003</a></li>
+        <li><a href="mailto:info@joyfulsmilefoundation.org">info@joyfulsmile<br>foundation.org</a></li>
+        <li>Ghana</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="yr"></span> Joyful Smile Foundation. All rights reserved.</span>
+    <span><!-- UPDATE: Registered Non-Profit · Ghana · Reg. No. XXXX --></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  let lastY = 0;
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav.classList.toggle('hidden', y > lastY && y > 90);
+    lastY = y;
+  }, { passive: true });
+  function toggleMenu() {
+    document.getElementById('nav-links').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a =>
+    a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'))
+  );
+
+  function pickAmt(btn, val) {
+    document.querySelectorAll('.amt').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    const inp = document.getElementById('d-amount');
+    inp.value = val;
+    if (!val) inp.focus();
+  }
+
+  /*
+    DONATION HANDLER
+    ─────────────────────────────────────────
+    TODO: Replace this with Paystack or
+    Flutterwave gateway integration.
+    ─────────────────────────────────────────
+  */
+  function handleDonation() {
+    const amount = document.getElementById('d-amount').value;
+    const name   = document.getElementById('d-name').value;
+    const phone  = document.getElementById('d-phone').value;
+    const method = document.getElementById('d-method').value;
+    if (!amount || !name || !phone || !method) {
+      alert('Please fill in all required fields (Amount, Name, Phone, Payment Method).');
+      return;
+    }
+    alert('Thank you, ' + name + '! We have received your donation intent of GHS ' + amount + ' via ' + method + '. Our team will follow up with you on ' + phone + ' to confirm receipt. God bless you!');
+  }
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const isOpen = btn.classList.contains('open');
+      document.querySelectorAll('.faq-q').forEach(b => { b.classList.remove('open'); b.nextElementSibling.classList.remove('open'); });
+      if (!isOpen) { btn.classList.add('open'); btn.nextElementSibling.classList.add('open'); }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Volunteer — Joyful Smile Foundation</title>
+  <link rel="icon" type="image/png" href="logo2.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --teal:       #1a7f6e;
+      --teal-dark:  #145f53;
+      --teal-light: #e8f5f2;
+      --teal-mid:   #c4e8e1;
+      --white:      #ffffff;
+      --off:        #f9fafb;
+      --text:       #111827;
+      --muted:      #6b7280;
+      --border:     #e5e7eb;
+      --display: 'Playfair Display', Georgia, serif;
+      --body:    'DM Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--body); background: var(--white); color: var(--text); overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── NAVBAR ─── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6%;
+      background: rgba(13,17,23,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    #navbar.hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+    .nav-brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .nav-logo { width: 46px; height: 46px; border-radius: 50%; object-fit: contain; background: #fff; padding: 2px; box-shadow: 0 2px 10px rgba(0,0,0,0.22); }
+    .nav-title { font-family: var(--display); font-size: 1rem; font-weight: 700; color: #fff; line-height: 1.2; }
+    .nav-title small { display: block; font-family: var(--body); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { font-size: 0.85rem; font-weight: 600; color: #fff; transition: opacity 0.2s; }
+    .nav-links a:hover { opacity: 0.7; }
+    .nav-links a.active { color: #a7e3d8; }
+    .nav-cta { background: var(--teal) !important; padding: 9px 22px; border-radius: 8px; font-weight: 700 !important; }
+    .nav-cta:hover { background: var(--teal-dark) !important; opacity: 1 !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 200; }
+    .hamburger span { width: 25px; height: 2px; background: #fff; border-radius: 2px; display: block; }
+
+    /* ─── PAGE HERO ─── */
+    .page-hero {
+      position: relative; padding: 160px 6% 80px;
+      background: linear-gradient(135deg, #0d1117 0%, #1a3830 60%, #1a7f6e 100%);
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: url('img3.jpg') center/cover no-repeat;
+      opacity: 0.15;
+    }
+    .page-hero-inner { position: relative; z-index: 2; max-width: 680px; }
+    .hero-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #a7e3d8; margin-bottom: 14px; display: block; }
+    .page-hero h1 { font-family: var(--display); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; color: #fff; line-height: 1.16; margin-bottom: 18px; }
+    .page-hero h1 em { font-style: italic; color: #a7e3d8; }
+    .page-hero p { font-size: 1.05rem; line-height: 1.8; color: rgba(255,255,255,0.78); max-width: 520px; }
+    .breadcrumb { margin-top: 28px; font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+    .breadcrumb a { color: rgba(255,255,255,0.55); transition: color 0.2s; }
+    .breadcrumb a:hover { color: #a7e3d8; }
+    .breadcrumb span { margin: 0 7px; }
+
+    /* ─── SHARED ─── */
+    section { padding: 88px 6%; }
+    .eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; display: block; }
+    .sh { font-family: var(--display); font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 700; color: var(--text); line-height: 1.22; margin-bottom: 16px; }
+    .sl { font-size: 1rem; line-height: 1.82; color: var(--muted); max-width: 600px; margin-bottom: 52px; }
+    .rule { width: 40px; height: 3px; background: var(--teal); border-radius: 2px; margin-bottom: 18px; }
+    .btn-fill { background: var(--teal); color: #fff; padding: 13px 28px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; letter-spacing: 0.03em; transition: background 0.2s, transform 0.15s; display: inline-block; }
+    .btn-fill:hover { background: var(--teal-dark); transform: translateY(-2px); }
+    .btn-outline-teal { border: 2px solid var(--teal); color: var(--teal); padding: 11px 28px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; transition: background 0.2s; display: inline-block; }
+    .btn-outline-teal:hover { background: var(--teal); color: #fff; }
+
+    /* ─── WHY VOLUNTEER ─── */
+    #why { background: var(--off); }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .why-img { position: relative; }
+    .why-img img { width: 100%; height: 460px; object-fit: cover; border-radius: 12px; }
+    .why-img::after { content: ''; position: absolute; top: 16px; left: 16px; right: -16px; bottom: -16px; border: 2px solid var(--teal-mid); border-radius: 14px; z-index: -1; }
+    .why-copy p { font-size: 0.96rem; line-height: 1.86; color: var(--muted); margin-bottom: 18px; }
+    .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+    .perk { padding: 16px 18px; border-radius: 8px; background: var(--white); border: 1px solid var(--border); border-top: 3px solid var(--teal); }
+    .perk h4 { font-size: 0.9rem; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+    .perk p { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+
+    /* ─── ROLES ─── */
+    #roles { background: var(--white); }
+    .roles-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .role-card {
+      background: var(--off); border: 1px solid var(--border);
+      border-radius: 12px; padding: 32px 28px;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .role-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(26,127,110,0.1); border-color: var(--teal-mid); }
+    .role-icon {
+      width: 56px; height: 56px; border-radius: 12px;
+      background: var(--teal-light); display: flex; align-items: center;
+      justify-content: center; margin-bottom: 20px; transition: background 0.25s;
+    }
+    .role-card:hover .role-icon { background: var(--teal); }
+    .role-icon svg { width: 28px; height: 28px; stroke: var(--teal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.25s; }
+    .role-card:hover .role-icon svg { stroke: #fff; }
+    .role-card h3 { font-family: var(--display); font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 12px; }
+    .role-card p { font-size: 0.88rem; line-height: 1.72; color: var(--muted); margin-bottom: 18px; }
+    .role-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); background: var(--teal-light); padding: 4px 10px; border-radius: 20px; }
+
+    /* ─── PROCESS ─── */
+    #process { background: var(--teal); padding: 88px 6%; }
+    #process .eyebrow { color: #a7e3d8; }
+    #process .sh { color: #fff; }
+    #process .sl { color: rgba(255,255,255,0.72); }
+    .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .step { padding: 32px 24px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); text-align: center; }
+    .step-num { font-family: var(--display); font-size: 2.4rem; font-weight: 700; color: #a7e3d8; line-height: 1; margin-bottom: 14px; }
+    .step h4 { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .step p { font-size: 0.83rem; color: rgba(255,255,255,0.65); line-height: 1.65; }
+
+    /* ─── APPLICATION FORM ─── */
+    #apply { background: var(--off); }
+    .apply-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 72px; align-items: start; }
+    .apply-info p { font-size: 0.96rem; line-height: 1.84; color: var(--muted); margin-bottom: 18px; }
+    .contact-item { display: flex; gap: 14px; align-items: flex-start; padding: 16px; background: var(--white); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; }
+    .ci-icon { width: 38px; height: 38px; border-radius: 8px; background: var(--teal-light); color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .contact-item h5 { font-size: 0.88rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .contact-item p { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+
+    .apply-form { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 40px; box-shadow: 0 4px 24px rgba(0,0,0,0.05); }
+    .apply-form h3 { font-family: var(--display); font-size: 1.4rem; color: var(--text); margin-bottom: 5px; }
+    .apply-form .sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 28px; }
+    .fg { margin-bottom: 16px; }
+    .fg label { display: block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .fg input, .fg select, .fg textarea {
+      width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
+      border-radius: 8px; background: var(--off); font-family: var(--body);
+      font-size: 0.9rem; color: var(--text); outline: none; transition: border-color 0.2s;
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--teal); background: var(--white); }
+    .fg textarea { resize: vertical; min-height: 110px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .submit-btn {
+      width: 100%; background: var(--teal); color: #fff; border: none;
+      padding: 15px; border-radius: 8px; font-family: var(--body);
+      font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-top: 8px;
+      transition: background 0.2s, transform 0.15s; letter-spacing: 0.03em;
+    }
+    .submit-btn:hover { background: var(--teal-dark); transform: translateY(-2px); }
+    .form-note { text-align: center; font-size: 0.74rem; color: var(--muted); margin-top: 12px; }
+
+    /* ─── TESTIMONIALS ─── */
+    #stories { background: var(--white); }
+    .stories-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .story-card { background: var(--off); border: 1px solid var(--border); border-radius: 12px; padding: 32px 28px; }
+    .quote-mark { font-family: var(--display); font-size: 4rem; line-height: 1; color: var(--teal-mid); margin-bottom: -10px; }
+    .story-card p { font-size: 0.9rem; line-height: 1.78; color: var(--muted); margin-bottom: 24px; font-style: italic; }
+    .vol-info { display: flex; align-items: center; gap: 12px; }
+    .vol-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--teal); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 700; font-size: 1rem; flex-shrink: 0; }
+    .vol-name { font-size: 0.88rem; font-weight: 700; color: var(--text); }
+    .vol-role { font-size: 0.76rem; color: var(--teal); font-weight: 600; }
+
+    /* ─── CTA BANNER ─── */
+    #cta-banner {
+      background: var(--teal-light); border-top: 1px solid var(--teal-mid);
+      border-bottom: 1px solid var(--teal-mid); text-align: center; padding: 88px 6%;
+    }
+    #cta-banner .sh { color: var(--text); }
+    #cta-banner > p { font-size: 1rem; line-height: 1.8; color: var(--muted); max-width: 520px; margin: 0 auto 36px; }
+    .cta-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    /* ─── FOOTER ─── */
+    footer { background: #0d1117; color: rgba(255,255,255,0.55); padding: 64px 6% 28px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+    .f-brand { display: flex; align-items: center; gap: 11px; margin-bottom: 16px; }
+    .f-logo { width: 42px; height: 42px; border-radius: 50%; object-fit: contain; background: #fff; padding: 2px; }
+    .f-name { font-family: var(--display); font-size: 1rem; font-weight: 700; color: #fff; line-height: 1.2; }
+    .f-name small { display: block; font-family: var(--body); font-size: 0.58rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+    .f-blurb { font-size: 0.83rem; line-height: 1.74; max-width: 270px; }
+    .f-col h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #a7e3d8; margin-bottom: 16px; }
+    .f-col ul { list-style: none; }
+    .f-col li { margin-bottom: 9px; }
+    .f-col a { font-size: 0.82rem; color: rgba(255,255,255,0.48); transition: color 0.2s; }
+    .f-col a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 22px; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: rgba(255,255,255,0.28); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .roles-grid { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: repeat(2,1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .stories-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: fixed; inset: 0; background: rgba(10,20,18,0.97); align-items: center; justify-content: center; gap: 36px; z-index: 150; }
+      .nav-links.open a { font-size: 1.3rem; }
+      .hamburger { display: flex; }
+      .why-grid, .apply-grid { grid-template-columns: 1fr; gap: 40px; }
+      .why-img::after { display: none; }
+      .roles-grid, .stories-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .perks, .row2 { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════ -->
+<header id="navbar">
+  <a href="index.html" class="nav-brand" aria-label="Go to home page">
+    <img class="nav-logo" src="logo2.png" alt="Joyful Smile Foundation"/>
+    <div class="nav-title">
+      Joyful Smile Foundation
+      <small>Ghana</small>
+    </div>
+  </a>
+
+  <nav class="nav-links" id="nav-links">
+    <a href="about.html">About</a>
+    <a href="programmes.html">Our Work</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="volunteer.html" class="active">Volunteer</a>
+    <a href="contact.html">Contact</a>
+    <a href="donate.html" class="nav-cta">Donate</a>
+  </nav>
+
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════
+     PAGE HERO
+═══════════════════════════════════════ -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-eyebrow">Get Involved — Make a Difference</span>
+    <h1>Volunteer with <em>Joyful Smile</em><br>Foundation</h1>
+    <p>
+      Your time and skills can change lives. Join our growing family of volunteers
+      working to bring hope, dignity, and smiles to communities across Ghana.
+    </p>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span>Volunteer</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     WHY VOLUNTEER
+═══════════════════════════════════════ -->
+<section id="why">
+  <div class="why-grid">
+    <div class="why-img">
+      <!-- Replace with a real volunteer/team photo -->
+      <img src="img3.jpg" alt="Joyful Smile Foundation volunteers"/>
+    </div>
+    <div class="why-copy">
+      <span class="eyebrow">Why Join Us</span>
+      <div class="rule"></div>
+      <h2 class="sh">Be the reason someone <em style="font-style:italic;color:var(--teal)">smiles</em> today</h2>
+      <p>
+        Volunteering with the Joyful Smile Foundation means more than giving your time —
+        it means joining a movement of compassionate people dedicated to transforming
+        lives across Ghana. Whether for a single day or an ongoing commitment, every
+        hour you give creates real, lasting impact.
+      </p>
+      <p>
+        We welcome volunteers from all backgrounds, skills, and age groups. From
+        frontline community service to behind-the-scenes coordination, there is a
+        meaningful role waiting for you.
+      </p>
+      <div class="perks">
+        <div class="perk">
+          <h4>Build Real Skills</h4>
+          <p>Gain hands-on experience in community development, health outreach, and programme delivery.</p>
+        </div>
+        <div class="perk">
+          <h4>Expand Your Network</h4>
+          <p>Connect with passionate changemakers, professionals, and community leaders.</p>
+        </div>
+        <div class="perk">
+          <h4>Earn Recognition</h4>
+          <p>Receive a volunteer certificate and reference letter upon completion of service.</p>
+        </div>
+        <div class="perk">
+          <h4>Create Lasting Impact</h4>
+          <p>See the direct difference your contribution makes in the lives of real people.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     VOLUNTEER ROLES
+═══════════════════════════════════════ -->
+<section id="roles">
+  <span class="eyebrow">Opportunities</span>
+  <div class="rule"></div>
+  <h2 class="sh">Find your role</h2>
+  <p class="sl">We have a variety of volunteer positions that suit different skills, availability, and interests. Find the one that fits you best.</p>
+
+  <div class="roles-grid">
+
+    <div class="role-card">
+      <div class="role-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </div>
+      <h3>Education Support</h3>
+      <p>Help tutor students, facilitate workshops, and support literacy drives in underserved communities. Teaching experience is helpful but not required.</p>
+      <span class="role-tag">Flexible Hours</span>
+    </div>
+
+    <div class="role-card">
+      <div class="role-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <h3>Health Outreach</h3>
+      <p>Assist our medical teams during health screenings, community clinics, and health education campaigns across partner communities.</p>
+      <span class="role-tag">Weekends &amp; Camps</span>
+    </div>
+
+    <div class="role-card">
+      <div class="role-icon">
+        <svg viewBox="0 0 24 24"><circle cx="17" cy="21" r="1"/><circle cx="7" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      </div>
+      <h3>Community Empowerment</h3>
+      <p>Support livelihood training, women's empowerment programmes, and community dialogue sessions that build resilience from within.</p>
+      <span class="role-tag">Ongoing</span>
+    </div>
+
+    <div class="role-card">
+      <div class="role-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <h3>Media &amp; Communications</h3>
+      <p>Use your photography, videography, design, or social media skills to tell the stories of communities we serve and amplify our mission online.</p>
+      <span class="role-tag">Remote-Friendly</span>
+    </div>
+
+    <div class="role-card">
+      <div class="role-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <h3>Events &amp; Fundraising</h3>
+      <p>Help organise community events, charity drives, and fundraising campaigns that sustain our programmes and grow our donor network.</p>
+      <span class="role-tag">Project-Based</span>
+    </div>
+
+    <div class="role-card">
+      <div class="role-icon">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <h3>Programme Administration</h3>
+      <p>Support the team with data collection, report writing, logistics coordination, and general office tasks to keep our programmes running smoothly.</p>
+      <span class="role-tag">Office &amp; Field</span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     HOW IT WORKS
+═══════════════════════════════════════ -->
+<section id="process">
+  <span class="eyebrow">The Process</span>
+  <div class="rule" style="background:rgba(255,255,255,0.3)"></div>
+  <h2 class="sh">How to get started</h2>
+  <p class="sl">Joining is simple. Here is what to expect from application to your first day in the field.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h4>Submit Application</h4>
+      <p>Fill in the volunteer application form below with your details, interests, and availability.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h4>Quick Conversation</h4>
+      <p>A member of our team will reach out to learn more about you and discuss the best fit.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h4>Brief Orientation</h4>
+      <p>Attend a short orientation session to understand our values, code of conduct, and programme areas.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h4>Start Serving</h4>
+      <p>Join your assigned team and begin making a difference in communities across Ghana.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     VOLUNTEER STORIES
+═══════════════════════════════════════ -->
+<section id="stories">
+  <span class="eyebrow">Volunteer Voices</span>
+  <div class="rule"></div>
+  <h2 class="sh">Hear from our volunteers</h2>
+  <p class="sl">Real stories from people who chose to give their time and had their own lives changed in return.</p>
+
+  <div class="stories-grid">
+    <div class="story-card">
+      <div class="quote-mark">"</div>
+      <p>Volunteering here showed me that small acts of service can ripple far beyond what you can see. The gratitude I received from the communities we served humbled me deeply.</p>
+      <div class="vol-info">
+        <div class="vol-avatar">A</div>
+        <div>
+          <div class="vol-name">Abena Mensah</div>
+          <div class="vol-role">Education Support Volunteer</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="quote-mark">"</div>
+      <p>I came for a weekend health camp and ended up staying for three months. The team is passionate, the mission is real, and the impact is undeniable. Proud to be part of this.</p>
+      <div class="vol-info">
+        <div class="vol-avatar">K</div>
+        <div>
+          <div class="vol-name">Kwame Asante</div>
+          <div class="vol-role">Health Outreach Volunteer</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="quote-mark">"</div>
+      <p>As a designer, I never imagined my skills could directly help a charity grow. Joyful Smile gave me that chance and I am so glad I said yes when they reached out.</p>
+      <div class="vol-info">
+        <div class="vol-avatar">E</div>
+        <div>
+          <div class="vol-name">Esi Boateng</div>
+          <div class="vol-role">Media &amp; Communications Volunteer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     APPLICATION FORM
+═══════════════════════════════════════ -->
+<section id="apply">
+  <div class="apply-grid">
+
+    <div class="apply-info">
+      <span class="eyebrow">Apply Now</span>
+      <div class="rule"></div>
+      <h2 class="sh">Ready to join us?</h2>
+      <p>
+        Whether you have a few hours to spare or want to commit long-term, we would love
+        to have you on board. Complete the form and a member of our team will be in touch
+        within three working days.
+      </p>
+      <p>
+        All volunteers undergo a brief orientation and are provided with the support they
+        need to serve confidently and safely.
+      </p>
+
+      <div style="margin-top: 32px;">
+        <div class="contact-item">
+          <div class="ci-icon">✉</div>
+          <div>
+            <h5>Email Us</h5>
+            <p><a href="mailto:volunteer@joyfulsmilefoundation.org" style="color:var(--teal);font-weight:600;">volunteer@joyfulsmilefoundation.org</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📞</div>
+          <div>
+            <h5>Call Us</h5>
+            <p><a href="tel:+233XXXXXXXXX" style="color:var(--teal);font-weight:600;">+233 XX XXX XXXX</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div>
+            <h5>Find Us</h5>
+            <p>Ghana — Field offices and community sites across the country.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="apply-form">
+      <h3>Volunteer Application</h3>
+      <p class="sub">Fields marked * are required. We will never share your details.</p>
+
+      <div class="row2">
+        <div class="fg">
+          <label>First Name *</label>
+          <input type="text" placeholder="e.g. Abena"/>
+        </div>
+        <div class="fg">
+          <label>Last Name *</label>
+          <input type="text" placeholder="e.g. Mensah"/>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="fg">
+          <label>Email Address *</label>
+          <input type="email" placeholder="you@example.com"/>
+        </div>
+        <div class="fg">
+          <label>Phone Number *</label>
+          <input type="tel" placeholder="+233 XX XXX XXXX"/>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="fg">
+          <label>Age Range *</label>
+          <select>
+            <option value="">Select range</option>
+            <option>16 – 20</option>
+            <option>21 – 30</option>
+            <option>31 – 40</option>
+            <option>41 – 50</option>
+            <option>51+</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Region / City *</label>
+          <input type="text" placeholder="e.g. Accra, Greater Accra"/>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>Area of Interest *</label>
+        <select>
+          <option value="">Select a role</option>
+          <option>Education Support</option>
+          <option>Health Outreach</option>
+          <option>Community Empowerment</option>
+          <option>Media &amp; Communications</option>
+          <option>Events &amp; Fundraising</option>
+          <option>Programme Administration</option>
+          <option>Open to Any Role</option>
+        </select>
+      </div>
+
+      <div class="fg">
+        <label>Availability *</label>
+        <select>
+          <option value="">Select availability</option>
+          <option>Weekdays only</option>
+          <option>Weekends only</option>
+          <option>Both weekdays &amp; weekends</option>
+          <option>School holiday periods</option>
+          <option>Specific project / one-off event</option>
+        </select>
+      </div>
+
+      <div class="fg">
+        <label>Tell us about yourself &amp; why you want to volunteer</label>
+        <textarea placeholder="Share any relevant skills, experience, or simply why this cause matters to you..."></textarea>
+      </div>
+
+      <!--
+        FORM SUBMIT
+        Connect to Formspree, EmailJS, or your own backend.
+        Add an action attribute or JS handler below.
+      -->
+      <button class="submit-btn" onclick="handleApplication()">Submit Application</button>
+      <p class="form-note">🔒 Your information is safe with us and will never be sold or shared.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     CTA BANNER
+═══════════════════════════════════════ -->
+<section id="cta-banner">
+  <span class="eyebrow">Other Ways to Help</span>
+  <h2 class="sh">Can't volunteer right now?</h2>
+  <p>You can still make a huge difference by donating, spreading the word, or partnering with us. Every act of support counts.</p>
+  <div class="cta-btns">
+    <a href="donate.html" class="btn-fill">Make a Donation</a>
+    <a href="contact.html" class="btn-outline-teal">Partner With Us</a>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-brand">
+        <img class="f-logo" src="logo2.png" alt="Joyful Smile Foundation"/>
+        <div class="f-name">
+          Joyful Smile Foundation
+          <small>Ghana</small>
+        </div>
+      </div>
+      <p class="f-blurb">
+        Bringing smiles and restoring hope to communities across
+        Ghana through compassion, service, and love.
+      </p>
+    </div>
+
+    <div class="f-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="programmes.html">Our Work</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="volunteer.html">Volunteer</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="f-col">
+      <h4>Programmes</h4>
+      <ul>
+        <li><a href="programmes.html">Education Support</a></li>
+        <li><a href="programmes.html">Health &amp; Wellness</a></li>
+        <li><a href="programmes.html">Community Empowerment</a></li>
+        <li><a href="volunteer.html">Volunteering</a></li>
+      </ul>
+    </div>
+
+    <div class="f-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+233XXXXXXXXX">+233 XX XXX XXXX</a></li>
+        <li><a href="mailto:info@joyfulsmilefoundation.org">info@joyfulsmile<br>foundation.org</a></li>
+        <li>Ghana</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>&copy; <span id="yr"></span> Joyful Smile Foundation. All rights reserved.</span>
+    <span></span>
+  </div>
+</footer>
+
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* Navbar — hides on scroll down, reappears on scroll up */
+  let lastY = 0;
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav.classList.toggle('hidden', y > lastY && y > 90);
+    lastY = y;
+  }, { passive: true });
+
+  /* Mobile menu */
+  function toggleMenu() {
+    document.getElementById('nav-links').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a =>
+    a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'))
+  );
+
+  /*
+    APPLICATION HANDLER
+    ─────────────────────────────────────────
+    TODO: Replace the alert below with your
+    form submission integration.
+    Recommended: Formspree (formspree.io)
+    or EmailJS (emailjs.com)
+    ─────────────────────────────────────────
+  */
+  function handleApplication() {
+    alert('Thank you for applying to volunteer with Joyful Smile Foundation! A member of our team will be in touch within three working days.');
+  }
+</script>
+</body>
+</html>

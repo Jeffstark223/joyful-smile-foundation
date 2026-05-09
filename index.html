@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Joyful Smile Foundation</title>
+  <link rel="icon" type="image/png" href="logo2.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --teal:       #1a7f6e;
+      --teal-dark:  #145f53;
+      --teal-light: #e8f5f2;
+      --teal-mid:   #c4e8e1;
+      --white:      #ffffff;
+      --off:        #f9fafb;
+      --text:       #111827;
+      --muted:      #6b7280;
+      --border:     #e5e7eb;
+
+      --display: 'Playfair Display', Georgia, serif;
+      --body:    'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--body); background: var(--white); color: var(--text); overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── NAVBAR ─── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6%;
+      background: transparent;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    #navbar.hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+
+    .nav-brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .nav-logo {
+      /*
+        LOGO — NAVBAR
+        Change src="YOUR_LOGO.png" in the HTML below
+        to your actual logo file path.
+      */
+      width: 46px; height: 46px; border-radius: 50%;
+      object-fit: contain; background: #fff;
+      padding: 2px; box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+    }
+    .nav-title {
+      font-family: var(--display); font-size: 1rem; font-weight: 700;
+      color: #fff; line-height: 1.2;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+    }
+    .nav-title small {
+      display: block; font-family: var(--body); font-size: 0.6rem;
+      font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 600; color: #fff;
+      text-shadow: 0 1px 5px rgba(0,0,0,0.45); transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 0.7; }
+    .nav-cta {
+      background: var(--teal) !important; text-shadow: none !important;
+      padding: 9px 22px; border-radius: 8px; font-weight: 700 !important;
+    }
+    .nav-cta:hover { background: var(--teal-dark) !important; opacity: 1 !important; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 200; }
+    .hamburger span { width: 25px; height: 2px; background: #fff; border-radius: 2px; display: block; }
+
+    /* ─── HERO ─── */
+    #hero { position: relative; width: 100%; height: 100vh; min-height: 520px; overflow: hidden; }
+
+    .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+    .slide.active { opacity: 1; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .slide::after {
+      content: ''; position: absolute; inset: 0;
+      /* Uniform dark teal cover — image stays visible, text sits clearly on top */
+      background: rgba(8, 28, 24, 0.55);
+    }
+
+    .hero-body {
+      position: absolute; bottom: 11%; left: 6%; z-index: 5;
+      max-width: 620px; color: #fff;
+    }
+    .hero-eyebrow {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: #a7e3d8; margin-bottom: 14px;
+    }
+    .hero-body h1 {
+      font-family: var(--display);
+      font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+      font-weight: 700; line-height: 1.16;
+      text-shadow: 0 2px 18px rgba(0,0,0,0.3); margin-bottom: 18px;
+    }
+    .hero-body h1 em { font-style: italic; color: #a7e3d8; }
+    .hero-body p {
+      font-size: 1rem; line-height: 1.78; opacity: 0.88;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.25); margin-bottom: 30px; max-width: 490px;
+    }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-fill {
+      background: var(--teal); color: #fff; padding: 13px 28px; border-radius: 8px;
+      font-weight: 700; font-size: 0.88rem; letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.15s; display: inline-block;
+    }
+    .btn-fill:hover { background: var(--teal-dark); transform: translateY(-2px); }
+    .btn-outline-w {
+      border: 2px solid rgba(255,255,255,0.65); color: #fff; padding: 11px 24px;
+      border-radius: 8px; font-weight: 600; font-size: 0.88rem;
+      transition: background 0.2s; display: inline-block;
+    }
+    .btn-outline-w:hover { background: rgba(255,255,255,0.12); }
+
+    .slide-dots { position: absolute; bottom: 5%; right: 6%; z-index: 5; display: flex; gap: 8px; }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(255,255,255,0.38); border: 2px solid rgba(255,255,255,0.6);
+      cursor: pointer; transition: background 0.3s, transform 0.2s;
+    }
+    .dot.on { background: #a7e3d8; border-color: #a7e3d8; transform: scale(1.3); }
+    .s-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.35);
+      color: #fff; font-size: 1rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(4px); transition: background 0.2s;
+    }
+    .s-arrow:hover { background: rgba(255,255,255,0.28); }
+    .s-arrow.prev { left: 2%; }
+    .s-arrow.next { right: 2%; }
+
+    /* ─── SHARED ─── */
+    section { padding: 88px 6%; }
+    .eyebrow {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 10px;
+      display: block;
+    }
+    .sh {
+      font-family: var(--display); font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+      font-weight: 700; color: var(--text); line-height: 1.22; margin-bottom: 16px;
+    }
+    .sl {
+      font-size: 1rem; line-height: 1.82; color: var(--muted);
+      max-width: 600px; margin-bottom: 52px;
+    }
+    .rule { width: 40px; height: 3px; background: var(--teal); border-radius: 2px; margin-bottom: 18px; }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--off); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .about-img { position: relative; }
+    .about-img img { width: 100%; height: 460px; object-fit: cover; border-radius: 12px; }
+    .about-img::after {
+      content: ''; position: absolute;
+      top: 16px; left: 16px; right: -16px; bottom: -16px;
+      border: 2px solid var(--teal-mid); border-radius: 14px; z-index: -1;
+    }
+    .est-chip {
+      position: absolute; bottom: -18px; right: -18px;
+      background: var(--teal); color: #fff;
+      padding: 18px 22px; border-radius: 10px;
+      text-align: center; box-shadow: 0 8px 24px rgba(26,127,110,0.28);
+    }
+    .est-chip .big { font-family: var(--display); font-size: 1.9rem; font-weight: 700; line-height: 1; }
+    .est-chip .sm { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.82; margin-top: 4px; }
+
+    .about-copy p { font-size: 0.96rem; line-height: 1.86; color: var(--muted); margin-bottom: 18px; }
+    .values { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+    .val {
+      padding: 16px 18px; border-radius: 8px;
+      background: var(--white); border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+    }
+    .val h4 { font-size: 0.9rem; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+    .val p { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+
+    /* ─── PROGRAMMES ─── */
+    #programmes { background: var(--white); }
+    .prog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .prog-card {
+      background: var(--off); border: 1px solid var(--border);
+      border-radius: 12px; padding: 32px 28px;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .prog-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(26,127,110,0.1);
+      border-color: var(--teal-mid);
+    }
+    .prog-icon {
+      width: 56px; height: 56px; border-radius: 12px;
+      background: var(--teal-light); display: flex; align-items: center;
+      justify-content: center; margin-bottom: 20px;
+      transition: background 0.25s;
+    }
+    .prog-card:hover .prog-icon { background: var(--teal); }
+    .prog-icon svg { width: 28px; height: 28px; stroke: var(--teal); fill: none;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke 0.25s;
+    }
+    .prog-card:hover .prog-icon svg { stroke: #fff; }
+    .prog-card h3 {
+      font-family: var(--display); font-size: 1.1rem; font-weight: 700;
+      color: var(--text); margin-bottom: 12px;
+    }
+    .prog-card p { font-size: 0.88rem; line-height: 1.72; color: var(--muted); }
+
+    /* ─── STATS ─── */
+    #stats {
+      background: var(--teal); padding: 72px 6%;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; text-align: center; }
+    .stat-box {
+      padding: 28px 16px; border-radius: 10px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+    }
+    .stat-n {
+      font-family: var(--display); font-size: 2.8rem; font-weight: 700;
+      color: #fff; line-height: 1; margin-bottom: 10px;
+    }
+    .stat-l { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+
+    /* ─── DONATE ─── */
+    #donate { background: var(--off); }
+    .donate-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: start; }
+
+    .donate-left p { font-size: 0.96rem; line-height: 1.84; color: var(--muted); margin-bottom: 18px; }
+    .ways { margin-top: 36px; }
+    .ways h4 {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 14px;
+    }
+    .way {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 16px; background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; margin-bottom: 12px;
+    }
+    .way-icon {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: var(--teal-light); color: var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 800; flex-shrink: 0;
+    }
+    .way h5 { font-size: 0.88rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .way p { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+
+    /* form box */
+    .donate-form {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 14px; padding: 36px; box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+    }
+    .donate-form h3 { font-family: var(--display); font-size: 1.4rem; color: var(--text); margin-bottom: 5px; }
+    .donate-form .sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 24px; }
+
+    .amounts { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 20px; }
+    .amt {
+      border: 1.5px solid var(--border); background: var(--off);
+      padding: 11px 6px; border-radius: 8px; font-weight: 700;
+      font-size: 0.88rem; cursor: pointer; color: var(--text);
+      transition: 0.18s; font-family: var(--body);
+    }
+    .amt:hover, .amt.on { border-color: var(--teal); background: var(--teal); color: #fff; }
+
+    .fg { margin-bottom: 16px; }
+    .fg label {
+      display: block; font-size: 0.74rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+    }
+    .fg input, .fg select, .fg textarea {
+      width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
+      border-radius: 8px; background: var(--off); font-family: var(--body);
+      font-size: 0.9rem; color: var(--text); outline: none; transition: border-color 0.2s;
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--teal); background: var(--white); }
+    .fg textarea { resize: vertical; min-height: 100px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .donate-btn {
+      width: 100%; background: var(--teal); color: #fff; border: none;
+      padding: 15px; border-radius: 8px; font-family: var(--body);
+      font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-top: 6px;
+      transition: background 0.2s, transform 0.15s; letter-spacing: 0.03em;
+    }
+    .donate-btn:hover { background: var(--teal-dark); transform: translateY(-2px); }
+    .secure { text-align: center; font-size: 0.74rem; color: var(--muted); margin-top: 12px; }
+
+    /* ─── GALLERY ─── */
+    #gallery { background: var(--white); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+    .gm { overflow: hidden; border-radius: 10px; }
+    .gm img { width: 100%; height: 210px; object-fit: cover; display: block; transition: transform 0.5s; }
+    .gm:hover img { transform: scale(1.06); }
+    .gm.tall { grid-row: span 2; }
+    .gm.tall img { height: 430px; }
+
+    /* ─── GET INVOLVED ─── */
+    #involve {
+      background: var(--teal-light); border-top: 1px solid var(--teal-mid);
+      border-bottom: 1px solid var(--teal-mid); text-align: center; padding: 100px 6%;
+    }
+    #involve .eyebrow { color: var(--teal); }
+    #involve .sh { color: var(--text); }
+    #involve > p {
+      font-size: 1rem; line-height: 1.8; color: var(--muted);
+      max-width: 560px; margin: 0 auto 36px;
+    }
+    .inv-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn-teal {
+      background: var(--teal); color: #fff; padding: 13px 32px; border-radius: 8px;
+      font-weight: 700; font-size: 0.88rem; transition: background 0.2s, transform 0.15s; display: inline-block;
+    }
+    .btn-teal:hover { background: var(--teal-dark); transform: translateY(-2px); }
+    .btn-outline-teal {
+      border: 2px solid var(--teal); color: var(--teal); padding: 11px 28px;
+      border-radius: 8px; font-weight: 700; font-size: 0.88rem; transition: background 0.2s; display: inline-block;
+    }
+    .btn-outline-teal:hover { background: var(--teal); color: #fff; }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--off); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 72px; }
+    .c-row { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 28px; }
+    .c-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: var(--teal-light); color: var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0; border: 1px solid var(--teal-mid);
+    }
+    .c-row h5 { font-size: 0.86rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .c-row p { font-size: 0.84rem; color: var(--muted); line-height: 1.65; }
+    .c-row a { color: var(--teal); font-weight: 600; }
+
+    /* ─── FOOTER ─── */
+    footer { background: #0d1117; color: rgba(255,255,255,0.55); padding: 64px 6% 28px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+    .f-brand { display: flex; align-items: center; gap: 11px; margin-bottom: 16px; }
+    .f-logo {
+      /*
+        FOOTER LOGO — change src in HTML below
+      */
+      width: 42px; height: 42px; border-radius: 50%;
+      object-fit: contain; background: #fff; padding: 2px;
+    }
+    .f-name { font-family: var(--display); font-size: 1rem; font-weight: 700; color: #fff; line-height: 1.2; }
+    .f-name small { display: block; font-family: var(--body); font-size: 0.58rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+    .f-blurb { font-size: 0.83rem; line-height: 1.74; max-width: 270px; }
+    .f-col h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #a7e3d8; margin-bottom: 16px; }
+    .f-col ul { list-style: none; }
+    .f-col li { margin-bottom: 9px; }
+    .f-col a { font-size: 0.82rem; color: rgba(255,255,255,0.48); transition: color 0.2s; }
+    .f-col a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08); padding-top: 22px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.75rem; color: rgba(255,255,255,0.28);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .prog-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: fixed; inset: 0;
+        background: rgba(10,20,18,0.97); align-items: center;
+        justify-content: center; gap: 36px; z-index: 150;
+      }
+      .nav-links.open a { font-size: 1.3rem; }
+      .hamburger { display: flex; }
+      .about-grid, .donate-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-img::after { display: none; }
+      .est-chip { bottom: 10px; right: 10px; }
+      .prog-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gm.tall { grid-row: span 1; }
+      .gm.tall img { height: 210px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .row2, .values { grid-template-columns: 1fr; }
+      .amounts { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════ -->
+<header id="navbar">
+  <a href="index.html" class="nav-brand" aria-label="Go to home page">
+    <!--
+      LOGO — NAVBAR
+      Replace src="YOUR_LOGO.png" with your logo file.
+      E.g. src="images/logo.png"
+    -->
+    <img class="nav-logo" src="logo2.png" alt="Joyful Smile Foundation"/>
+    <div class="nav-title">
+      Joyful Smile Foundation
+      <small>Ghana</small>
+    </div>
+  </a>
+
+  <nav class="nav-links" id="nav-links">
+    <a href="about.html">About</a>
+    <a href="programmes.html">Our Work</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="volunteer.html" class="active">Volunteer</a>
+    <a href="contact.html">Contact</a>
+    <a href="donate.html" class="nav-cta">Donate</a>
+  </nav>
+
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════
+     HERO SLIDESHOW
+
+     HOW TO CHANGE IMAGES:
+     Each <div class="slide"> is one slide.
+     Replace src="" inside each <img> tag
+     with the path to your own image.
+     Add or remove .slide blocks to control
+     the number of slides.
+═══════════════════════════════════════ -->
+<section id="hero">
+
+  <!-- SLIDE 1 — Replace src with your image -->
+  <div class="slide active">
+    <img src="img1.jpg" alt="Joyful Smile Foundation community"/>
+  </div>
+
+  <!-- SLIDE 2 — Replace src with your image -->
+  <div class="slide">
+    <img src="img2.jpg" alt="Children supported by foundation"/>
+  </div>
+
+  <!-- SLIDE 3 — Replace src with your image -->
+  <div class="slide">
+    <img src="img3.jpg" alt="Foundation volunteers"/>
+  </div>
+
+  <div class="hero-body">
+    <div class="hero-eyebrow">Joyful Smile Foundation &mdash; Ghana</div>
+    <h1>Every person deserves<br>to <em>smile</em>.</h1>
+    <!--
+      HERO TAGLINE
+      Replace this with your own mission statement.
+    -->
+    <p>
+      A foundation built on compassion and community,
+      working to bring hope and dignity to those who need it
+      most across Ghana.
+    </p>
+    <div class="hero-btns">
+      <a href="donate.html" class="btn-fill">Support Our Work</a>
+      <a href="about.html" class="btn-outline-w">Our Story</a>
+    </div>
+  </div>
+
+  <div class="slide-dots" id="s-dots"></div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     ABOUT
+═══════════════════════════════════════ -->
+<section id="about">
+  <div class="about-grid">
+
+    <div class="about-img">
+      <!--
+        ABOUT IMAGE
+        Replace src with a photo of your team
+        or community work.
+      -->
+      <img src="img2.jpg" alt="Joyful Smile Foundation in action"/>
+      <div class="est-chip">
+        <!--
+          YEAR FOUNDED
+          Update this number to your actual founding year.
+        -->
+        <div class="big">2026</div>
+        <div class="sm">Est.</div>
+      </div>
+    </div>
+
+    <div class="about-copy">
+      <span class="eyebrow">Who We Are</span>
+      <div class="rule"></div>
+      <h2 class="sh">About Joyful Smile Foundation</h2>
+      <!--
+        ABOUT PARAGRAPH 1
+        Replace with your actual story and mission.
+      -->
+      <p>
+        Joyful Smile Foundation is a Ghanaian non-profit organisation
+        committed to uplifting underserved individuals and communities.
+        Though newly established, our drive to serve is unwavering
+        &mdash; rooted in the belief that every person deserves dignity,
+        opportunity, and a reason to smile.
+      </p>
+      <!--
+        ABOUT PARAGRAPH 2
+        Add details: location, leadership, inspiration, etc.
+      -->
+      <p>
+        Based in Ghana, we work closely with local communities,
+        volunteers, and partners who share our vision of a kinder
+        and more compassionate society.
+      </p>
+
+      <div class="values">
+        <!--
+          CORE VALUES
+          Update headings and descriptions to match
+          your actual foundation values.
+        -->
+        <div class="val">
+          <h4>Compassion</h4>
+          <p>We lead with empathy in every decision and action.</p>
+        </div>
+        <div class="val">
+          <h4>Integrity</h4>
+          <p>Transparent and accountable in all we do.</p>
+        </div>
+        <div class="val">
+          <h4>Community</h4>
+          <p>Rooted in Ghanaian culture, we work from within.</p>
+        </div>
+        <div class="val">
+          <h4>Impact</h4>
+          <p>We measure success by lives genuinely changed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     PROGRAMMES
+═══════════════════════════════════════ -->
+<section id="programmes">
+  <span class="eyebrow">Our Focus Areas</span>
+  <div class="rule"></div>
+  <h2 class="sh">What We Do</h2>
+  <p class="sl">
+    <!--
+      PROGRAMMES INTRO
+      Describe the nature of your work here.
+    -->
+    Our programmes are shaped by the real needs of the communities
+    we serve. Lasting change comes through consistent, caring
+    presence on the ground.
+  </p>
+
+  <div class="prog-grid">
+    <!--
+      PROGRAMME CARDS
+      Update the h3 title and p description for each.
+      Add or remove cards as needed.
+    -->
+    <div class="prog-card">
+      <div class="prog-icon">
+        <!-- Education / graduation cap icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 10l-10-6L2 10l10 6 10-6z"/>
+          <path d="M6 12v5c0 2.21 2.686 4 6 4s6-1.79 6-4v-5"/>
+          <line x1="22" y1="10" x2="22" y2="16"/>
+        </svg>
+      </div>
+      <h3>Education Support</h3>
+      <!-- PROGRAMME 1 DESCRIPTION — update this -->
+      <p>
+        Providing school supplies, scholarships, and mentorship
+        to children who lack access to quality education, giving
+        them a foundation to thrive.
+      </p>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">
+        <!-- Health / medical cross icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/>
+          <line x1="12" y1="8" x2="12" y2="16"/>
+          <line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+      </div>
+      <h3>Health &amp; Wellness</h3>
+      <!-- PROGRAMME 2 DESCRIPTION — update this -->
+      <p>
+        Organising health screenings, outreach clinics, and
+        wellness campaigns in communities with limited access to
+        healthcare services.
+      </p>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">
+        <!-- Community / people icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="9" cy="7" r="3"/>
+          <path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          <path d="M21 21v-2a4 4 0 0 0-3-3.85"/>
+        </svg>
+      </div>
+      <h3>Community Empowerment</h3>
+      <!-- PROGRAMME 3 DESCRIPTION — update this -->
+      <p>
+        Skills training, livelihood support, and micro-grants to
+        help individuals build a more stable and self-sufficient
+        future for their families.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     STATS
+═══════════════════════════════════════ -->
+<section id="stats">
+  <div class="stats-grid">
+    <!--
+      STATISTICS
+      Update the numbers. Since the foundation is new,
+      use "0+" or set aspirational targets to fill in later.
+    -->
+    <div class="stat-box">
+      <div class="stat-n" data-target="100" data-suffix="+">0</div>
+      <div class="stat-l">Lives Touched</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-n" data-target="100" data-suffix="">0</div>
+      <div class="stat-l">Communities Reached</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-n" data-target="100" data-suffix="">0</div>
+      <div class="stat-l">Active Programmes</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-n" data-target="100" data-suffix="+">0</div>
+      <div class="stat-l">Volunteers &amp; Partners</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     DONATE
+═══════════════════════════════════════ -->
+<section id="donate">
+  <div class="donate-grid">
+
+    <div class="donate-left">
+      <span class="eyebrow">Give</span>
+      <div class="rule"></div>
+      <h2 class="sh">Make a Donation</h2>
+      <!--
+        DONATION APPEAL — PARAGRAPH 1
+        Write a genuine message. Be specific about
+        what donations are used for.
+      -->
+      <p>
+        Your support helps us reach more families, keep children
+        in school, and bring essential services to those who have
+        little access. No amount is too small &mdash; every contribution
+        matters deeply.
+      </p>
+      <!--
+        DONATION INFO — PARAGRAPH 2
+        Add registration number, tax status, etc.
+      -->
+      <p>
+        Joyful Smile Foundation is a registered non-profit in
+        Ghana. All donations go directly to our community
+        programmes and activities.
+      </p>
+
+      <div class="ways">
+        <h4>Ways to Give</h4>
+
+        <!--
+          MOBILE MONEY
+          Update number, network, and account name.
+        -->
+        <div class="way">
+          <div class="way-icon">MM</div>
+          <div>
+            <h5>Mobile Money (MoMo)</h5>
+            <p>
+              Number: <strong>055 515 3003</strong><br>
+              Network: MTN / Vodafone / AirtelTigo<br>
+              Account Name: <strong>Joyful Smile Foundation</strong>
+            </p>
+          </div>
+        </div>
+
+        <!--
+          BANK TRANSFER
+          Update bank name, account, number, branch.
+        -->
+        <div class="way">
+          <div class="way-icon">BK</div>
+          <div>
+            <h5>Bank Transfer</h5>
+            <p>
+              Bank: <strong>Ecobank Ghana</strong><br>
+              Account Name: <strong>Joyful Smile Foundation</strong><br>
+              Account No.: <strong>1234567890</strong><br>
+              Branch: <strong><!-- Branch -->, Ghana</strong>
+            </p>
+          </div>
+        </div>
+
+        <!--
+          IN-KIND DONATIONS
+          Update or remove this block as needed.
+        -->
+        <div class="way">
+          <div class="way-icon">IK</div>
+          <div>
+            <h5>In-Kind Donations</h5>
+            <p>
+              <!-- Describe items you accept, e.g.: -->
+              We welcome school supplies, clothing, food items,
+              and medical equipment. Contact us to arrange a handover.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Donation Form -->
+    <div class="donate-form">
+      <h3>Give Today</h3>
+      <p class="sub">Choose an amount or enter your own.</p>
+
+      <div class="amounts">
+        <!--
+          PRESET AMOUNTS (GHS)
+          Update these to suit your donor base.
+        -->
+        <button class="amt" onclick="pickAmt(this,'20')">GHS 20</button>
+        <button class="amt" onclick="pickAmt(this,'50')">GHS 50</button>
+        <button class="amt" onclick="pickAmt(this,'100')">GHS 100</button>
+        <button class="amt" onclick="pickAmt(this,'200')">GHS 200</button>
+        <button class="amt" onclick="pickAmt(this,'500')">GHS 500</button>
+        <button class="amt" onclick="pickAmt(this,'')">Other</button>
+      </div>
+
+      <div class="fg">
+        <label for="d-amount">Amount (GHS)</label>
+        <input type="number" id="d-amount" placeholder="Enter amount" min="1"/>
+      </div>
+      <div class="row2">
+        <div class="fg">
+          <label for="d-name">Full Name</label>
+          <input type="text" id="d-name" placeholder="Your full name"/>
+        </div>
+        <div class="fg">
+          <label for="d-phone">Phone Number</label>
+          <input type="tel" id="d-phone" placeholder="024XXX-XXXX"/>
+        </div>
+      </div>
+      <div class="fg">
+        <label for="d-email">Email (optional)</label>
+        <input type="email" id="d-email" placeholder="your@email.com"/>
+      </div>
+      <div class="fg">
+        <label for="d-method">Payment Method</label>
+        <select id="d-method">
+          <option value="">-- Select a method --</option>
+          <option value="momo">Mobile Money</option>
+          <option value="bank">Bank Transfer</option>
+          <option value="cash">Cash / In-Person</option>
+          <option value="inkind">In-Kind Donation</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label for="d-msg">Message (optional)</label>
+        <textarea id="d-msg" placeholder="Leave a note for the foundation..."></textarea>
+      </div>
+
+      <!--
+        DONATE BUTTON
+        Connect handleDonation() below to your payment
+        gateway. Paystack and Flutterwave are both
+        widely used in Ghana and have simple JS SDKs.
+      -->
+      <button class="donate-btn" onclick="handleDonation()">Proceed with Donation</button>
+      <p class="secure">Your information is kept private and secure.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     GALLERY
+═══════════════════════════════════════ -->
+<section id="gallery">
+  <span class="eyebrow">Our Moments</span>
+  <div class="rule"></div>
+  <h2 class="sh">Gallery</h2>
+  <p class="sl">
+    <!--
+      GALLERY INTRO — update this text.
+    -->
+    Glimpses of our journey, our people, and the communities
+    we are privileged to serve across Ghana.
+  </p>
+
+  <div class="gallery-grid">
+    <!--
+      GALLERY IMAGES
+      Replace each src with your actual photo path.
+      The first item (.tall) spans 2 rows — taller.
+      Add or remove .gm blocks as needed.
+    -->
+    <div class="gm tall">
+      <img src="img1.jpg" alt="Foundation activity"/>
+    </div>
+    <div class="gm">
+      <img src="img2.jpg" alt="Community outreach"/>
+    </div>
+    <div class="gm">
+      <img src="img3.jpg" alt="Education programme"/>
+    </div>
+    <div class="gm">
+      <img src="img1.jpg" alt="Health outreach"/>
+    </div>
+    <div class="gm">
+      <img src="img2.jpg" alt="Volunteers at work"/>
+    </div>
+    <div class="gm">
+      <img src="img3.jpg" alt="Donation drive"/>
+    </div>
+    <div class="gm">
+      <img src="img1.jpg" alt="Community members"/>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     GET INVOLVED
+═══════════════════════════════════════ -->
+<section id="involve">
+  <span class="eyebrow">Get Involved</span>
+  <h2 class="sh">Join Our Cause</h2>
+  <!--
+    VOLUNTEER APPEAL TEXT — update this paragraph.
+  -->
+  <p>
+    Whether you volunteer your time, partner with us as an
+    organisation, or simply share our story &mdash; there is a
+    meaningful role for you at Joyful Smile Foundation.
+    Together, we go further.
+  </p>
+  <div class="inv-btns">
+    <a href="contact.html" class="btn-teal">Become a Volunteer</a>
+    <a href="donate.html" class="btn-outline-teal">Support Us</a>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════ -->
+<section id="contact">
+  <span class="eyebrow">Reach Out</span>
+  <div class="rule"></div>
+  <h2 class="sh">Contact Us</h2>
+  <p class="sl">
+    We would love to hear from you &mdash; whether you have questions,
+    want to partner with us, or simply want to learn more.
+  </p>
+
+  <div class="contact-grid">
+    <div>
+      <!--
+        CONTACT DETAILS
+        Update every item with your real information.
+      -->
+      <div class="c-row">
+        <div class="c-icon">&#9742;</div>
+        <div>
+          <h5>Phone</h5>
+          <!-- UPDATE: your phone number -->
+          <p>+233 55 515 3003</p>
+        </div>
+      </div>
+      <div class="c-row">
+        <div class="c-icon">@</div>
+        <div>
+          <h5>Email</h5>
+          <!-- UPDATE: your email address -->
+          <p><a href="mailto:info@joyfulsmilefoundation.org">info@joyfulsmilefoundation.org</a></p>
+        </div>
+      </div>
+      <div class="c-row">
+        <div class="c-icon">&#9679;</div>
+        <div>
+          <h5>Location</h5>
+          <!-- UPDATE: your physical address -->
+          <p>
+            <!-- Street / Area --><br>
+            <!-- City, Region -->, Ghana
+          </p>
+        </div>
+      </div>
+      <div class="c-row">
+        <div class="c-icon">&#9737;</div>
+        <div>
+          <h5>Social Media</h5>
+          <!--
+            SOCIAL LINKS — replace href with your actual URLs.
+          -->
+          <p>
+            <a href="https://facebook.com/YOUR_PAGE" target="_blank">Facebook</a>
+            &nbsp;&middot;&nbsp;
+            <a href="https://instagram.com/YOUR_HANDLE" target="_blank">Instagram</a>
+            &nbsp;&middot;&nbsp;
+            <a href="https://twitter.com/YOUR_HANDLE" target="_blank">X / Twitter</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact form -->
+    <div>
+      <div class="row2">
+        <div class="fg">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name"/>
+        </div>
+        <div class="fg">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com"/>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Subject</label>
+        <input type="text" placeholder="How can we help?"/>
+      </div>
+      <div class="fg">
+        <label>Message</label>
+        <textarea placeholder="Write your message here..."></textarea>
+      </div>
+      <!--
+        CONTACT FORM SUBMIT
+        Connect to Formspree, EmailJS, or your own backend.
+        Add an action attribute or JS handler here.
+      -->
+      <button class="donate-btn">Send Message</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-brand">
+        <!--
+          FOOTER LOGO
+          Replace src with your logo file path.
+        -->
+        <img class="f-logo" src="logo2.png" alt="Joyful Smile Foundation"/>
+        <div class="f-name">
+          Joyful Smile Foundation
+          <small>Ghana</small>
+        </div>
+      </div>
+      <!--
+        FOOTER BLURB — a short tagline.
+      -->
+      <p class="f-blurb">
+        Bringing smiles and restoring hope to communities across
+        Ghana through compassion, service, and love.
+      </p>
+    </div>
+
+    <div class="f-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="programmes.html">Our Work</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="f-col">
+      <h4>Programmes</h4>
+      <ul>
+        <!--
+          FOOTER PROGRAMME LIST
+          Update these to match your actual programmes.
+        -->
+        <li><a href="programmes.html">Education Support</a></li>
+        <li><a href="programmes.html">Health &amp; Wellness</a></li>
+        <li><a href="programmes.html">Community Empowerment</a></li>
+        <li><a href="#involve">Volunteering</a></li>
+      </ul>
+    </div>
+
+    <div class="f-col">
+      <h4>Contact</h4>
+      <ul>
+        <!-- UPDATE to match your real contact details -->
+        <li><a href="tel:+233555153003">+233 XX XXX XXXX</a></li>
+        <li><a href="mailto:info@joyfulsmilefoundation.org">info@joyfulsmile<br>foundation.org</a></li>
+        <li><!-- City, Region -->, Ghana</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>&copy; <span id="yr"></span> Joyful Smile Foundation. All rights reserved.</span>
+    <span>
+      <!--
+        REGISTRATION NUMBER — add yours here.
+      -->
+      <!--Registered Non-Profit &middot; Ghana &middot; Reg. No.--> <!-- YOUR REG NO -->
+    </span>
+  </div>
+</footer>
+
+
+<script>
+  /* Count-up animation for stats */
+  (function () {
+    const counters = document.querySelectorAll('.stat-n[data-target]');
+    let animated = false;
+
+    function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
+
+    function animateCounters() {
+      if (animated) return;
+      animated = true;
+      const duration = 1800;
+      const start = performance.now();
+
+      counters.forEach(el => {
+        const target = +el.dataset.target;
+        const suffix = el.dataset.suffix || '';
+        function tick(now) {
+          const elapsed = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          const val = Math.floor(easeOutQuart(progress) * target);
+          el.textContent = val + suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+          else el.textContent = target + suffix;
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    const statsSection = document.getElementById('stats');
+    const observer = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        animateCounters();
+        observer.disconnect();
+      }
+    }, { threshold: 0.3 });
+    observer.observe(statsSection);
+  })();
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* Navbar — hides on scroll down, reappears on scroll up */
+  let lastY = 0;
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav.classList.toggle('hidden', y > lastY && y > 90);
+    lastY = y;
+  }, { passive: true });
+
+  /* Mobile menu */
+  function toggleMenu() {
+    document.getElementById('nav-links').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a =>
+    a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'))
+  );
+
+  /* Slideshow */
+  const slides = document.querySelectorAll('.slide');
+  const dotsWrap = document.getElementById('s-dots');
+  let cur = 0, timer;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot' + (i === 0 ? ' on' : '');
+    d.setAttribute('aria-label', 'Slide ' + (i + 1));
+    d.onclick = () => { goTo(i); reset(); };
+    dotsWrap.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[cur].classList.remove('active');
+    dotsWrap.children[cur].classList.remove('on');
+    cur = (n + slides.length) % slides.length;
+    slides[cur].classList.add('active');
+    dotsWrap.children[cur].classList.add('on');
+  }
+  function changeSlide(d) { goTo(cur + d); reset(); }
+  function reset() {
+    clearInterval(timer);
+    timer = setInterval(() => goTo(cur + 1), 5500);
+  }
+  reset();
+
+  /* Donation amount selector */
+  function pickAmt(btn, val) {
+    document.querySelectorAll('.amt').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    const inp = document.getElementById('d-amount');
+    inp.value = val;
+    if (!val) inp.focus();
+  }
+
+  /*
+    DONATION HANDLER
+    ─────────────────────────────────────────
+    TODO: Replace the alert below with your
+    payment gateway integration.
+
+    Recommended for Ghana:
+    • Paystack  — paystack.com
+    • Flutterwave — flutterwave.com
+
+    Both provide simple JS SDKs. Initialise
+    their popup here using the collected
+    amount, name, email, and phone fields.
+    ─────────────────────────────────────────
+  */
+  function handleDonation() {
+    const amount = document.getElementById('d-amount').value;
+    const name   = document.getElementById('d-name').value;
+    const phone  = document.getElementById('d-phone').value;
+    const method = document.getElementById('d-method').value;
+
+    if (!amount || !name || !phone || !method) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+
+    /* REPLACE THIS with your actual payment gateway code */
+    alert('Thank you, ' + name + '! Your donation of GHS ' + amount + ' is being processed. We will be in touch on ' + phone + '.');
+  }
+</script>
+</body>
+</html>

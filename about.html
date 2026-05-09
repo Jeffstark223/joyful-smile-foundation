@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us — Joyful Smile Foundation</title>
+  <link rel="icon" type="image/png" href="logo2.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --teal:       #1a7f6e;
+      --teal-dark:  #145f53;
+      --teal-light: #e8f5f2;
+      --teal-mid:   #c4e8e1;
+      --white:      #ffffff;
+      --off:        #f9fafb;
+      --text:       #111827;
+      --muted:      #6b7280;
+      --border:     #e5e7eb;
+      --display: 'Playfair Display', Georgia, serif;
+      --body:    'DM Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--body); background: var(--white); color: var(--text); overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── NAVBAR ─── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6%;
+      background: rgba(13,17,23,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    #navbar.hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+    .nav-brand { display: flex; align-items: center; gap: 11px; }
+    .nav-logo { width: 46px; height: 46px; border-radius: 50%; object-fit: contain; background: #fff; padding: 2px; box-shadow: 0 2px 10px rgba(0,0,0,0.22); }
+    .nav-title { font-family: var(--display); font-size: 1rem; font-weight: 700; color: #fff; line-height: 1.2; }
+    .nav-title small { display: block; font-family: var(--body); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { font-size: 0.85rem; font-weight: 600; color: #fff; transition: opacity 0.2s; }
+    .nav-links a:hover { opacity: 0.7; }
+    .nav-links a.active { color: #a7e3d8; }
+    .nav-cta { background: var(--teal) !important; padding: 9px 22px; border-radius: 8px; font-weight: 700 !important; }
+    .nav-cta:hover { background: var(--teal-dark) !important; opacity: 1 !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 200; }
+    .hamburger span { width: 25px; height: 2px; background: #fff; border-radius: 2px; display: block; }
+
+    /* ─── PAGE HERO ─── */
+    .page-hero {
+      position: relative; padding: 160px 6% 80px;
+      background: linear-gradient(135deg, #0d1117 0%, #1a3830 60%, #1a7f6e 100%);
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: url('img1.jpg') center/cover no-repeat;
+      opacity: 0.12;
+    }
+    .page-hero-inner { position: relative; z-index: 2; max-width: 680px; }
+    .hero-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #a7e3d8; margin-bottom: 14px; display: block; }
+    .page-hero h1 { font-family: var(--display); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; color: #fff; line-height: 1.16; margin-bottom: 18px; }
+    .page-hero h1 em { font-style: italic; color: #a7e3d8; }
+    .page-hero p { font-size: 1.05rem; line-height: 1.8; color: rgba(255,255,255,0.78); max-width: 520px; }
+    .breadcrumb { margin-top: 28px; font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+    .breadcrumb a { color: rgba(255,255,255,0.55); transition: color 0.2s; }
+    .breadcrumb a:hover { color: #a7e3d8; }
+    .breadcrumb span { margin: 0 7px; }
+
+    /* ─── SHARED ─── */
+    section { padding: 88px 6%; }
+    .eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; display: block; }
+    .sh { font-family: var(--display); font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 700; color: var(--text); line-height: 1.22; margin-bottom: 16px; }
+    .sl { font-size: 1rem; line-height: 1.82; color: var(--muted); max-width: 600px; margin-bottom: 52px; }
+    .rule { width: 40px; height: 3px; background: var(--teal); border-radius: 2px; margin-bottom: 18px; }
+    .btn-fill { background: var(--teal); color: #fff; padding: 13px 28px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; letter-spacing: 0.03em; transition: background 0.2s, transform 0.15s; display: inline-block; }
+    .btn-fill:hover { background: var(--teal-dark); transform: translateY(-2px); }
+    .btn-outline-teal { border: 2px solid var(--teal); color: var(--teal); padding: 11px 28px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; transition: background 0.2s; display: inline-block; }
+    .btn-outline-teal:hover { background: var(--teal); color: #fff; }
+
+    /* ─── FOUNDING STORY ─── */
+    #story { background: var(--off); }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .story-img { position: relative; }
+    .story-img img { width: 100%; height: 480px; object-fit: cover; border-radius: 12px; }
+    .story-img::after { content: ''; position: absolute; top: 16px; left: 16px; right: -16px; bottom: -16px; border: 2px solid var(--teal-mid); border-radius: 14px; z-index: -1; }
+    .est-chip { position: absolute; bottom: -18px; right: -18px; background: var(--teal); color: #fff; padding: 18px 22px; border-radius: 10px; text-align: center; box-shadow: 0 8px 24px rgba(26,127,110,0.28); }
+    .est-chip .big { font-family: var(--display); font-size: 1.9rem; font-weight: 700; line-height: 1; }
+    .est-chip .sm { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.82; margin-top: 4px; }
+    .story-copy p { font-size: 0.96rem; line-height: 1.86; color: var(--muted); margin-bottom: 18px; }
+    .story-copy .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+    /* ─── MISSION & VISION ─── */
+    #mission { background: var(--white); }
+    .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 0; }
+    .mv-card {
+      padding: 44px 38px; border-radius: 14px; position: relative; overflow: hidden;
+    }
+    .mv-card.mission-card { background: var(--teal); color: #fff; }
+    .mv-card.vision-card { background: var(--off); border: 1px solid var(--border); }
+    .mv-card::before {
+      content: ''; position: absolute; top: -40px; right: -40px;
+      width: 140px; height: 140px; border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+    }
+    .mv-label {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 14px; display: block;
+    }
+    .mission-card .mv-label { color: rgba(255,255,255,0.7); }
+    .vision-card .mv-label { color: var(--teal); }
+    .mv-card h3 { font-family: var(--display); font-size: 1.5rem; font-weight: 700; margin-bottom: 16px; line-height: 1.25; }
+    .mission-card h3 { color: #fff; }
+    .vision-card h3 { color: var(--text); }
+    .mv-card p { font-size: 0.95rem; line-height: 1.82; }
+    .mission-card p { color: rgba(255,255,255,0.82); }
+    .vision-card p { color: var(--muted); }
+    .mv-icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+    .mission-card .mv-icon { background: rgba(255,255,255,0.15); }
+    .vision-card .mv-icon { background: var(--teal-light); }
+    .mv-icon svg { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .mission-card .mv-icon svg { stroke: #fff; }
+    .vision-card .mv-icon svg { stroke: var(--teal); }
+
+    /* ─── CORE VALUES ─── */
+    #values { background: var(--teal-light); border-top: 1px solid var(--teal-mid); border-bottom: 1px solid var(--teal-mid); }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 52px; }
+    .val-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 12px; padding: 32px 26px;
+      border-top: 4px solid var(--teal);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .val-card:hover { transform: translateY(-5px); box-shadow: 0 14px 36px rgba(26,127,110,0.1); }
+    .val-num { font-family: var(--display); font-size: 2.2rem; font-weight: 700; color: var(--teal-mid); line-height: 1; margin-bottom: 14px; }
+    .val-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+    .val-card p { font-size: 0.86rem; line-height: 1.7; color: var(--muted); }
+
+    /* ─── TEAM ─── */
+    #team { background: var(--white); }
+    .team-intro { max-width: 580px; }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 52px; }
+    .team-card {
+      border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+      transition: transform 0.25s, box-shadow 0.25s;
+      background: var(--off);
+    }
+    .team-card:hover { transform: translateY(-6px); box-shadow: 0 18px 44px rgba(0,0,0,0.08); }
+    .team-photo { position: relative; height: 260px; overflow: hidden; background: var(--teal-light); }
+    .team-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.4s; }
+    .team-card:hover .team-photo img { transform: scale(1.04); }
+    .team-photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+    }
+    .team-info { padding: 22px 24px; }
+    .team-info h4 { font-family: var(--display); font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .team-role { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
+    .team-info p { font-size: 0.83rem; line-height: 1.66; color: var(--muted); }
+
+    /* ─── MILESTONES ─── */
+    #milestones { background: var(--off); }
+    .timeline { margin-top: 52px; position: relative; }
+    .timeline::before { content: ''; position: absolute; left: 22px; top: 0; bottom: 0; width: 2px; background: var(--teal-mid); }
+    .t-item { display: flex; gap: 28px; margin-bottom: 40px; position: relative; }
+    .t-dot {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--teal); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 700; flex-shrink: 0;
+      box-shadow: 0 0 0 5px var(--teal-light); z-index: 1;
+    }
+    .t-body { padding-top: 10px; }
+    .t-year { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+    .t-body h4 { font-family: var(--display); font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .t-body p { font-size: 0.88rem; line-height: 1.7; color: var(--muted); max-width: 520px; }
+
+    /* ─── FOOTER ─── */
+    footer { background: #0d1117; color: rgba(255,255,255,0.55); padding: 64px 6% 28px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+    .f-brand { display: flex; align-items: center; gap: 11px; margin-bottom: 16px; }
+    .f-logo { width: 42px; height: 42px; border-radius: 50%; object-fit: contain; background: #fff; padding: 2px; }
+    .f-name { font-family: var(--display); font-size: 1rem; font-weight: 700; color: #fff; line-height: 1.2; }
+    .f-name small { display: block; font-family: var(--body); font-size: 0.58rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+    .f-blurb { font-size: 0.83rem; line-height: 1.74; max-width: 270px; }
+    .f-col h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #a7e3d8; margin-bottom: 16px; }
+    .f-col ul { list-style: none; }
+    .f-col li { margin-bottom: 9px; }
+    .f-col a { font-size: 0.82rem; color: rgba(255,255,255,0.48); transition: color 0.2s; }
+    .f-col a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 22px; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: rgba(255,255,255,0.28); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: fixed; inset: 0; background: rgba(10,20,18,0.97); align-items: center; justify-content: center; gap: 36px; z-index: 150; }
+      .nav-links.open a { font-size: 1.3rem; }
+      .hamburger { display: flex; }
+      .story-grid, .mv-grid { grid-template-columns: 1fr; gap: 40px; }
+      .story-img::after { display: none; }
+      .est-chip { bottom: 10px; right: 10px; }
+      .team-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .timeline::before { left: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header id="navbar">
+  <div class="nav-brand">
+    <a href="index.html" class="nav-brand" aria-label="Go to home page">
+    <img class="nav-logo" src="logo2.png" alt="Joyful Smile Foundation"/>
+    <div class="nav-title">Joyful Smile Foundation<small>Ghana</small></div>
+  </div>
+  <nav class="nav-links" id="nav-links">
+    <a href="about.html" class="active">About</a>
+    <a href="programmes.html">Our Work</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="volunteer.html">Get Involved</a>
+    <a href="contact.html">Contact</a>
+    <a href="donate.html" class="nav-cta">Donate</a>
+  </nav>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-eyebrow">Who We Are</span>
+    <h1>Our Story &amp; <em>Mission</em></h1>
+    <p>
+      <!-- UPDATE: Customise this intro to reflect your real founding narrative and purpose -->
+      Born from a desire to make a real difference in Ghanaian communities, Joyful Smile Foundation is driven by compassion, rooted in community, and guided by the belief that every person deserves dignity and hope.
+    </p>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span>›</span> About Us
+    </div>
+  </div>
+</div>
+
+<!-- FOUNDING STORY -->
+<section id="story">
+  <div class="story-grid">
+    <div class="story-img">
+      <!-- UPDATE: Replace with a real photo — founder, team, or community activity -->
+      <img src="img2.jpg" alt="Joyful Smile Foundation founding story"/>
+      <div class="est-chip">
+        <!-- UPDATE: Change to your actual founding year -->
+        <div class="big">2026</div>
+        <div class="sm">Est.</div>
+      </div>
+    </div>
+    <div class="story-copy">
+      <span class="eyebrow">Our Founding Story</span>
+      <div class="rule"></div>
+      <h2 class="sh">Where It All Began</h2>
+      <!-- UPDATE: Replace with your actual founding story -->
+      <p>
+        Joyful Smile Foundation was born from a simple but powerful conviction — that no one in our communities should go without care, education, or hope. Our founders witnessed firsthand the struggles of vulnerable individuals in underserved parts of Ghana and chose to act rather than look away.
+      </p>
+      <p>
+        What began as small acts of kindness — sharing school supplies, organising health visits, sitting with families in need — grew into a structured effort to bring lasting change. We registered as a non-profit organisation to formalise our commitment and extend our reach across Ghana.
+      </p>
+      <!-- UPDATE: Continue the story with details specific to your founders and motivation -->
+      <p>
+        Today, Joyful Smile Foundation works hand-in-hand with communities, volunteers, and partners who share our vision of a Ghana where every person has the opportunity to thrive, contribute, and — yes — smile.
+      </p>
+      <div class="btns">
+        <a href="programmes.html" class="btn-fill">See Our Programmes</a>
+        <a href="volunteer.html" class="btn-outline-teal">Get Involved</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section id="mission">
+  <span class="eyebrow">Our Purpose</span>
+  <div class="rule"></div>
+  <h2 class="sh">Mission &amp; Vision</h2>
+  <p class="sl">Two pillars that guide everything we do — why we exist and what we are working towards.</p>
+
+  <div class="mv-grid">
+    <div class="mv-card mission-card">
+      <div class="mv-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="mv-label">Our Mission</span>
+      <h3>Why We Exist</h3>
+      <!-- UPDATE: Replace with your actual mission statement -->
+      <p>
+        To uplift underserved individuals and communities across Ghana through compassionate, sustainable programmes in education, health, and community empowerment — restoring dignity, fostering hope, and creating pathways to a better life.
+      </p>
+    </div>
+    <div class="mv-card vision-card">
+      <div class="mv-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+      </div>
+      <span class="mv-label">Our Vision</span>
+      <h3>What We're Building Towards</h3>
+      <!-- UPDATE: Replace with your actual vision statement -->
+      <p>
+        A Ghana where every individual — regardless of circumstance — has access to quality education, good health, and the economic tools to live a dignified and fulfilling life. A society that smiles together.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CORE VALUES -->
+<section id="values">
+  <span class="eyebrow">What Guides Us</span>
+  <div class="rule"></div>
+  <h2 class="sh">Our Core Values</h2>
+  <p class="sl">These principles are not just words — they are the standards we hold ourselves to every day in the field and at the office.</p>
+
+  <div class="values-grid">
+    <div class="val-card">
+      <div class="val-num">01</div>
+      <h4>Compassion</h4>
+      <!-- UPDATE: Expand if needed to reflect your specific approach -->
+      <p>We lead with empathy in every decision and action. Before programmes and policies, we listen — to individuals, to families, to communities — and respond with genuine care.</p>
+    </div>
+    <div class="val-card">
+      <div class="val-num">02</div>
+      <h4>Integrity</h4>
+      <p>We are transparent and accountable in all we do. Donors, partners, and communities can trust us to use resources wisely and report honestly on our progress and challenges.</p>
+    </div>
+    <div class="val-card">
+      <div class="val-num">03</div>
+      <h4>Community</h4>
+      <p>We are rooted in Ghanaian culture and work from within communities — not imposed from outside. Solutions are co-created with the people we serve, not handed down to them.</p>
+    </div>
+    <div class="val-card">
+      <div class="val-num">04</div>
+      <h4>Impact</h4>
+      <p>We measure success by lives genuinely changed. We commit to evidence-based programmes, continuous learning, and honest evaluation of what works and what doesn't.</p>
+    </div>
+    <div class="val-card">
+      <div class="val-num">05</div>
+      <h4>Inclusivity</h4>
+      <p>Every person matters — regardless of gender, age, ability, or background. Our programmes are designed to reach the most vulnerable and ensure no one is left behind.</p>
+    </div>
+    <div class="val-card">
+      <div class="val-num">06</div>
+      <h4>Collaboration</h4>
+      <p>We believe in the power of partnership. From local volunteers to international organisations, we build relationships that multiply our impact far beyond what we could achieve alone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM / LEADERSHIP -->
+<section id="team">
+  <div class="team-intro">
+    <span class="eyebrow">The People Behind the Work</span>
+    <div class="rule"></div>
+    <h2 class="sh">Our Leadership Team</h2>
+    <p class="sl">
+      <!-- UPDATE: Update this text once real team info is confirmed -->
+      Dedicated individuals who give their time, skills, and hearts to advance the mission of Joyful Smile Foundation.
+    </p>
+  </div>
+
+  <div class="team-grid">
+    <!-- UPDATE: Replace each card with real team member details and photos -->
+
+    <div class="team-card">
+      <div class="team-photo">
+        <!-- ✏️ REPLACE: Change "team/beatrice.jpg" to your actual image file path -->
+        <img src="beatrice.jpg" alt="Beatrice Khaylly" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="team-photo-placeholder" style="display:none;">👤</div>
+      </div>
+      <div class="team-info">
+        <!-- UPDATE: Replace with real name -->
+        <h4>Beatrice Khaylly "Bonsra"</h4>
+        <div class="team-role">Co-Founder &amp; Executive Director</div>
+        <!-- UPDATE: Replace with real bio text -->
+        <p>A passionate advocate for community development, our founder established Joyful Smile Foundation with a vision of a more equitable Ghana.</p>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-photo">
+        <!-- ✏️ REPLACE: Change "team/programme-director.jpg" to your actual image file path -->
+        <img src="Jeffery.jpg" alt="Programme Director" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="team-photo-placeholder" style="display:none;">👤</div>
+      </div>
+      <div class="team-info">
+        <!-- UPDATE: Replace with real name and role -->
+        <h4>Jeffery Bonsra</h4>
+        <div class="team-role">Co-Founder &amp; programme-director</div>
+        <!-- UPDATE: Replace with real bio text -->
+        <p>Leads the design and delivery of our Education, Health, and Community Empowerment programmes across Ghana.</p>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-photo">
+        <!-- ✏️ REPLACE: Change "team/outreach-coordinator.jpg" to your actual image file path -->
+        <img src="team/outreach-coordinator.jpg" alt="Outreach &amp; Partnerships Coordinator" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="team-photo-placeholder" style="display:none;">👤</div>
+      </div>
+      <div class="team-info">
+        <!-- UPDATE: Replace with real name and role -->
+        <h4>Outreach &amp; Partnerships Coordinator</h4>
+        <div class="team-role">Partnerships</div>
+        <!-- UPDATE: Replace with real bio text -->
+        <p>Builds and manages relationships with donor organisations, community leaders, and partner institutions to extend our reach.</p>
+      </div>
+    </div>
+
+    <!-- UPDATE: Add more team cards as needed following the same structure -->
+
+  </div>
+</section>
+
+<!-- MILESTONES -->
+<section id="milestones">
+  <span class="eyebrow">Our Journey</span>
+  <div class="rule"></div>
+  <h2 class="sh">Key Milestones</h2>
+  <p class="sl">
+    <!-- UPDATE: Update as milestones are achieved -->
+    From humble beginnings, every step has brought us closer to the communities we serve.
+  </p>
+
+  <div class="timeline">
+    <!-- UPDATE: Update all milestone dates and descriptions with real events -->
+    <div class="t-item">
+      <div class="t-dot">&#9733;</div>
+      <div class="t-body">
+        <div class="t-year">2026 — Foundation</div>
+        <h4>Joyful Smile Foundation is Established</h4>
+        <p>The foundation is formally registered as a non-profit in Ghana, with a founding team committed to community service and social impact.</p>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-dot">&#9679;</div>
+      <div class="t-body">
+        <!-- UPDATE: Fill in real milestone date and details -->
+        <div class="t-year">2026 — Programmes</div>
+        <h4>First Community Outreach Programme Launched</h4>
+        <p>Our inaugural programme reaches families in the local community, providing essential supplies and health support.</p>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-dot">&#9679;</div>
+      <div class="t-body">
+        <!-- UPDATE: Fill in real milestone date and details -->
+        <div class="t-year">Coming Soon</div>
+        <h4>Education Support Programme Rolls Out</h4>
+        <p>We begin distributing school supplies and scholarship support to students in underserved communities across Ghana.</p>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-dot">&#9679;</div>
+      <div class="t-body">
+        <!-- UPDATE: Fill in real milestone date and details -->
+        <div class="t-year">Coming Soon</div>
+        <h4>First Health Outreach Clinic</h4>
+        <p>In partnership with local health workers, we host our first free health screening exercise serving community members in need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-brand">
+        <img class="f-logo" src="logo2.png" alt="Joyful Smile Foundation"/>
+        <div class="f-name">Joyful Smile Foundation<small>Ghana</small></div>
+      </div>
+      <p class="f-blurb">Bringing smiles and restoring hope to communities across Ghana through compassion, service, and love.</p>
+    </div>
+    <div class="f-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="programmes.html">Our Work</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Programmes</h4>
+      <ul>
+        <li><a href="programmes.html">Education Support</a></li>
+        <li><a href="programmes.html">Health &amp; Wellness</a></li>
+        <li><a href="programmes.html">Community Empowerment</a></li>
+        <li><a href="volunteer.html">Volunteering</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+233555153003">+233 55 515 3003</a></li>
+        <li><a href="mailto:info@joyfulsmilefoundation.org">info@joyfulsmile<br>foundation.org</a></li>
+        <!-- UPDATE: Add real address -->
+        <li>Ghana</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="yr"></span> Joyful Smile Foundation. All rights reserved.</span>
+    <span><!-- UPDATE: Registered Non-Profit · Ghana · Reg. No. XXXX --></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  let lastY = 0;
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav.classList.toggle('hidden', y > lastY && y > 90);
+    lastY = y;
+  }, { passive: true });
+  function toggleMenu() {
+    document.getElementById('nav-links').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a =>
+    a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'))
+  );
+</script>
+</body>
+</html>
